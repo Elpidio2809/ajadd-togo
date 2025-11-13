@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contactez l'AJADD - Association de la Jeunesse en Action pour le Développement Durable au Togo. Nous sommes là pour répondre à vos questions." />
+  
+  <!-- FONT AWESOME LOCAL -->
+  <link rel="stylesheet" href="fontawesome/css/all.min.css">
+  
+  <!-- BOOTSTRAP LOCAL -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  
+  <!-- AOS LOCAL -->
+  <link rel="stylesheet" href="css/aos.css">
+  
+  <!-- TES CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/footer.css">
+  
+  <title>Contact - AJADD | Association de la Jeunesse en Action pour le Développement Durable</title>
+  
+  <style>
+    /* Styles spécifiques pour la page contact */
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #27ae60;
+      --accent-color: #f1c40f;
+      --dark-color: #2c3e50;
+      --light-color: #ecf0f1;
+    }
+    
+    .contact-hero {
+      background: 
+        linear-gradient(135deg, rgba(52, 152, 219, 0.9) 0%, rgba(39, 174, 96, 0.8) 100%),
+        url('images/contact-hero.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: white;
+      padding: 120px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .contact-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="0,0 1000,50 1000,100 0,100"/></svg>');
+      background-size: cover;
+    }
+    
+    .floating-shapes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .shape {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .shape:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+    
+    .shape:nth-child(2) {
+      width: 120px;
+      height: 120px;
+      top: 60%;
+      left: 80%;
+      animation-delay: 2s;
+    }
+    
+    .shape:nth-child(3) {
+      width: 60px;
+      height: 60px;
+      top: 80%;
+      left: 20%;
+      animation-delay: 4s;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .contact-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #ffffff 100%);
+      position: relative;
+    }
+    
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      clip-path: polygon(0 0, 100% 0, 100% 50%, 0 100%);
+    }
+    
+    .contact-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 
+        0 20px 40px rgba(0,0,0,0.1),
+        0 0 0 1px rgba(255,255,255,0.8);
+      height: 100%;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      border: none;
+    }
+    
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      transition: left 0.4s ease;
+    }
+    
+    .contact-card:hover::before {
+      left: 0;
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 
+        0 30px 60px rgba(0,0,0,0.15),
+        0 0 0 1px rgba(255,255,255,0.9);
+    }
+    
+    .contact-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      color: white;
+      font-size: 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .contact-icon::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: rotate(45deg);
+      transition: all 0.6s ease;
+    }
+    
+    .contact-card:hover .contact-icon {
+      transform: rotateY(180deg) scale(1.1);
+    }
+    
+    .contact-card:hover .contact-icon::before {
+      left: 100%;
+    }
+    
+    .contact-info h4 {
+      color: var(--dark-color);
+      margin-bottom: 20px;
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .contact-info h4::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      border-radius: 2px;
+    }
+    
+    .contact-info p {
+      color: #6c757d;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+    
+    .contact-info strong {
+      color: var(--dark-color);
+    }
+    
+    .contact-form-container {
+      background: white;
+      border-radius: 25px;
+      padding: 50px;
+      box-shadow: 
+        0 25px 50px rgba(0,0,0,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    
+    .contact-form-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+    }
+    
+    .form-group {
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .form-control {
+      border: 2px solid #e9ecef;
+      border-radius: 12px;
+      padding: 15px 20px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 
+        0 0 0 0.2rem rgba(52, 152, 219, 0.15),
+        inset 0 2px 4px rgba(0,0,0,0.05);
+      background: white;
+      transform: translateY(-2px);
+    }
+    
+    .form-label {
+      font-weight: 600;
+      color: var(--dark-color);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .form-label i {
+      color: var(--primary-color);
+      font-size: 0.9em;
+    }
+    
+    .btn-contact {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 15px 40px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+    }
+    
+    .btn-contact::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .btn-contact:hover::before {
+      left: 100%;
+    }
+    
+    .btn-contact:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(52, 152, 219, 0.4);
+    }
+    
+    .map-container {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      height: 450px;
+      position: relative;
+      border: 8px solid white;
+    }
+    
+    .map-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 15px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    
+    .social-contact {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 25px;
+    }
+    
+    .social-contact a {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .social-contact a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .social-contact a:hover::before {
+      left: 100%;
+    }
+    
+    .social-contact a:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    
+    .office-hours {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      padding: 30px;
+      border-radius: 20px;
+      margin-top: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.8);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .office-hours::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+    }
+    
+    .hours-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #e9ecef;
+      transition: all 0.3s ease;
+    }
+    
+    .hours-list li:hover {
+      background: rgba(52, 152, 219, 0.05);
+      padding-left: 10px;
+      border-radius: 8px;
+    }
+    
+    .hours-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .floating-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--accent-color), #e67e22);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    /* Animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    
+    .stagger-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .contact-hero {
+        padding: 80px 0;
+        background-attachment: scroll;
+      }
+      
+      .contact-section {
+        padding: 60px 0;
+      }
+      
+      .contact-card, .contact-form-container {
+        padding: 25px;
+        margin-bottom: 30px;
+      }
+      
+      .contact-form-container {
+        padding: 30px 20px;
+      }
+      
+      .map-container {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<script src="js/newsletter.js"></script>
+
+<body>
+  <!-- navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom" id="nav_bar">
+    <div class="container-fluid px-md-5">
+      <a class="navbar-brand" href="ajad.html"><img src="images/Logo AJADD.PNG" alt="Logo AJADD" height="75px" id="nav_img" /></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler"><i class="fa-solid fa-bars"></i></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end text-center pe-3" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item" id="nav_a1">
+            <a class="nav-link" href="ajad.html">Accueil</a>
+          </li>
+          <li class="nav-item" id="nav_a2">
+            <a class="nav-link" href="apropos.html">À propos</a>
+          </li>
+          <li class="nav-item" id="nav_a3">
+            <a class="nav-link" href="causes.html">Causes</a>
+          </li>
+          <li class="nav-item" id="nav_a4">
+            <a class="nav-link" href="blog.html">Actualités</a>
+          </li>
+          <li class="nav-item" id="nav_a5">
+            <a class="nav-link active" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item" id="nav_a5">
+            <a class="nav-link" href="Adhésion.html">Adhérer</a>
+          </li>
+          <li class="nav-item" id="nav_a6">
+            <a class="nav-link" href="donate.html">Faire un don</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="contact-hero">
+    <div class="floating-shapes">
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="display-3 fw-bold mb-4" data-aos="fade-down">Contactez l'AJADD</h1>
+        <p class="lead mb-4 fs-4" data-aos="fade-down" data-aos-delay="200">Prêts à faire la différence ensemble ? Discutons de votre projet</p>
+        <div class="hero-buttons" data-aos="fade-up" data-aos-delay="400">
+          <a href="#contact-form" class="btn btn-light btn-lg me-3 px-4 py-2">
+            <i class="fas fa-paper-plane me-2"></i>Nous Écrire
+          </a>
+          <a href="#coordonnees" class="btn btn-outline-light btn-lg px-4 py-2">
+            <i class="fas fa-map-marker-alt me-2"></i>Nous Rencontrer
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Contact -->
+  <section class="contact-section" id="coordonnees">
+    <div class="container">
+      <div class="row text-center mb-5">
+        <div class="col-12">
+          <h2 class="section-title display-5 fw-bold" data-aos="fade-up">Restons Connectés</h2>
+          <p class="lead fs-5" data-aos="fade-up" data-aos-delay="200">Plusieurs façons de nous joindre, choisissez la vôtre</p>
+        </div>
+      </div>
+      
+      <div class="row g-4 mb-5">
+        <!-- Adresse -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="contact-card fade-up">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-info">
+              <h4>Notre Siège</h4>
+              <p><strong>📍 Adresse :</strong></p>
+              <p>Rue des Jeunes, Quartier Administratif</p>
+              <p>Lomé, Togo</p>
+              <p><em>(À côté de la Mairie centrale)</em></p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Téléphone -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="contact-card fade-up">
+            <div class="floating-badge">Rapide</div>
+            <div class="contact-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-info">
+              <h4>Téléphone</h4>
+              <p><strong>📞 Standard :</strong></p>
+              <p>+228 22 22 22 22</p>
+              <p><strong>📱 Mobile :</strong></p>
+              <p>+228 90 12 34 56</p>
+              <p><strong>💬 WhatsApp :</strong></p>
+              <p>+228 90 12 34 56</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Email -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="contact-card fade-up">
+            <div class="floating-badge">24h/24</div>
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-info">
+              <h4>Email</h4>
+              <p><strong>📧 Général :</strong></p>
+              <p>contact@ajadd.tg</p>
+              <p><strong>🤝 Partenariats :</strong></p>
+              <p>partenariats@ajadd.tg</p>
+              <p><strong>👥 Adhésions :</strong></p>
+              <p>adhesion@ajadd.tg</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Horaires et Réseaux sociaux -->
+      <div class="row">
+        <div class="col-12" data-aos="fade-up">
+          <div class="office-hours">
+            <div class="row align-items-center">
+              <div class="col-lg-8">
+                <h5 class="fw-bold mb-4">🕒 Heures d'Ouverture</h5>
+                <ul class="hours-list">
+                  <li><span>Lundi - Vendredi :</span> <span class="fw-bold text-primary">8h00 - 18h00</span></li>
+                  <li><span>Samedi :</span> <span class="fw-bold text-primary">9h00 - 13h00</span></li>
+                  <li><span>Dimanche :</span> <span class="fw-bold text-muted">Fermé</span></li>
+                </ul>
+              </div>
+              <div class="col-lg-4 text-center">
+                <h6 class="fw-bold mb-3">Suivez-nous</h6>
+                <div class="social-contact">
+                  <a href="#" style="background: #1877F2;" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                  </a>
+                  <a href="#" style="background: #1DA1F2;" title="Twitter">
+                    <i class="fab fa-twitter"></i>
+                  </a>
+                  <a href="#" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                  </a>
+                  <a href="#" style="background: #0077B5;" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Formulaire de Contact -->
+  <section class="contact-section" style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); padding-top: 0;" id="contact-form">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="contact-form-container" data-aos="zoom-in">
+            <h3 class="text-center mb-4 display-6 fw-bold">📨 Envoyez-nous un Message</h3>
+            <p class="text-center text-muted mb-5 fs-5">Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais</p>
+            
+            <form id="contactForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="firstName" class="form-label">
+                      <i class="fas fa-user"></i>Prénom *
+                    </label>
+                    <input type="text" class="form-control" id="firstName" name="firstName" required placeholder="Votre prénom">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="lastName" class="form-label">
+                      <i class="fas fa-user"></i>Nom *
+                    </label>
+                    <input type="text" class="form-control" id="lastName" name="lastName" required placeholder="Votre nom">
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="email" class="form-label">
+                      <i class="fas fa-envelope"></i>Email *
+                    </label>
+                    <input type="email" class="form-control" id="email" name="email" required placeholder="votre@email.com">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="phone" class="form-label">
+                      <i class="fas fa-phone"></i>Téléphone
+                    </label>
+                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="+228 XX XX XX XX">
+                  </div>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="subject" class="form-label">
+                  <i class="fas fa-tag"></i>Sujet *
+                </label>
+                <select class="form-control" id="subject" name="subject" required>
+                  <option value="">Choisissez un sujet</option>
+                  <option value="adhesion">👥 Adhésion à l'association</option>
+                  <option value="partenariat">🤝 Proposition de partenariat</option>
+                  <option value="don">💰 Demande d'information sur les dons</option>
+                  <option value="volontariat">🙋 Volontariat/Bénévolat</option>
+                  <option value="projet">💡 Proposition de projet</option>
+                  <option value="information">ℹ️ Demande d'information générale</option>
+                  <option value="autre">❓ Autre</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="message" class="form-label">
+                  <i class="fas fa-comment"></i>Message *
+                </label>
+                <textarea class="form-control" id="message" name="message" rows="6" placeholder="Décrivez votre demande en détail..." required></textarea>
+              </div>
+            
+              
+              <div class="text-center mt-4">
+                <button type="submit" class="btn-contact btn-lg">
+                  <i class="fas fa-paper-plane me-2"></i>Envoyer le Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Carte -->
+  <section class="contact-section" style="padding-top: 0; padding-bottom: 80px;">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-12 text-center">
+          <h3 class="display-6 fw-bold mb-3" data-aos="fade-up">🗺️ Notre Localisation</h3>
+          <p class="lead" data-aos="fade-up" data-aos-delay="200">Venez nous rencontrer à notre siège à Lomé</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12" data-aos="fade-up" data-aos-delay="400">
+          <div class="map-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.137835726823!2d1.2197225759562652!3d6.131911727430799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1023e3a2e8f5b5a5%3A0x5c69b6d5b5b5b5b5!2sLom%C3%A9%2C%20Togo!5e0!3m2!1sfr!2sfr!4v1234567890123!5m2!1sfr!2sfr" 
+              width="100%" 
+              height="100%" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<link rel="stylesheet" href="css/footer.css">
+   
+<section class="container-fluid text-center text-md-start" id="footer">
+    <div class="row py-5">
+        <!-- Colonne Logo et Description -->
+        <div class="col-md-4 ps-md-5">
+            <div class="d-flex align-items-center ps-md-5 mb-3">
+                <div class="bg-white rounded-circle p-2 me-3">
+                    <img src="images/Logo AJADD.PNG" alt="Logo AJADD" class="img-fluid" style="width: 60px; height: auto;" />
+                </div>
+                <div>
+                    <span class="ajadd-title" style="font-size: 1.8rem; font-weight: bold;">
+                        <span style="color: #3498db;">A</span>
+                        <span style="color: #27ae60;">J</span>
+                        <span style="color: #f1c40f;">A</span>
+                        <span style="color: #e74c3c;">D</span>
+                        <span style="color: #8b4513;">D</span>
+                    </span>
+                </div>
+            </div>
+            <p class="pt-3 ps-md-5 pe-md-4 text-white" style="font-weight: bold;">
+                L'Association de la Jeunesse en Action pour le Développement Durable
+                œuvre pour l'épanouissement intégral des jeunes togolais à travers
+                des actions civiques, économiques et sociales.
+            </p>
+            
+            <div class="contact-info ps-md-5 mt-4">
+                <p class="text-white mb-2">
+                    <i class="fas fa-map-marker-alt me-2"></i> Siège: Lomé, Togo
+                </p>
+                <p class="text-white mb-2">
+                    <i class="fas fa-phone me-2"></i> +228 XX XX XX XX
+                </p>
+                <p class="text-white mb-2">
+                    <i class="fas fa-envelope me-2"></i> contact@ajadd.tg
+                </p>
+            </div>
+        </div>
+
+        <!-- Colonne Liens Rapides -->
+        <div class="col-md-2 mb-4">
+            <h5 class="fw-bold text-white">Fonctionnalités</h5>
+            <hr class="footer-divider">
+            <ul class="list-unstyled">
+                <li><a href="apropos.html" class="footer-link">A Propos</a></li>
+                <li><a href="fonctionnalités/temoignages.html" class="footer-link">Témoignages</a></li>
+                <li><a href="fonctionnalités/cdtions.html" class="footer-link">Conditions d'Utilisation</a></li>
+                <li><a href="fonctionnalités/cfinde.html" class="footer-link">Confidentialités</a></li>
+                <li><a href="contact.html" class="footer-link">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne Ressources -->
+        <div class="col-md-2 mb-4">
+            <h5 class="fw-bold text-white">Ressources</h5>
+            <hr class="footer-divider">
+            <ul class="list-unstyled">
+                <li><a href="#" class="footer-link">Documents Officiels</a></li>
+                <li><a href="#" class="footer-link">Guides et Politiques</a></li>
+                <li><a href="#" class="footer-link">Publications Annuelles</a></li>
+                <li><a href="#" class="footer-link">Initiatives Actuelles</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne Suivez-nous + Newsletter -->
+        <div class="col-md-4 mb-4 pe-md-5">
+            <h5 class="fw-bold text-white">Suivez-nous</h5>
+            <hr class="footer-divider">
+            <div class="mb-4 social-icons">
+                <a href="#" class="social" title="Facebook" style="background-color: #1877F2; /* Bleu Facebook */
+    color: white;
+"> 
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social" title="Twitter" style="background-color: #1DA1F2; /* Bleu Twitter */
+    color: white;">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social" title="Instagram" style=" background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); /* Dégradé Instagram */
+    color: white;">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social" title="YouTube" style=" background-color: #FF0000; /* Rouge YouTube */
+    color: white;">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="social" title="LinkedIn" style="background-color: #0077B5; /* Bleu LinkedIn */
+    color: white;">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+
+            <h5 class="fw-bold mt-4 text-white">Newsletter</h5>
+            <hr class="footer-divider">
+            <p class="text-white-50 mb-3">Abonnez-vous pour recevoir nos dernières actualités</p>
+         <form class="newsletter-form" id="newsletterForm">
+    <div class="input-group mb-2">
+        <input type="text" class="form-control" name="prenom" 
+               placeholder="Votre prénom" required>
+        <input type="email" class="form-control" name="email" 
+               placeholder="votre.email@exemple.com" required>
+        <button class="btn btn-warning" type="submit">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+    <!-- Champs de sécurité cachés -->
+    <input type="hidden" name="timestamp" id="formTimestamp" value="">
+    <input type="hidden" name="csrf_token" id="csrfToken" value="">
+    
+    <!-- Champ honeypot - doit rester vide -->
+    <div style="display: none;">
+        <input type="text" name="honeypot" id="honeypot" tabindex="-1" autocomplete="off">
+    </div>
+</form>
+
+
+<script>
+document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const messageDiv = document.getElementById('newsletterMessage');
+    
+    messageDiv.style.display = 'block';
+    messageDiv.innerHTML = '<div class="alert alert-info">⏳ Envoi en cours...</div>';
+    
+    // UTILISER LE FICHIER PHPMailer
+    fetch('newsletter-phpmailer.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        messageDiv.innerHTML = `<div class="alert ${data.success ? 'alert-success' : 'alert-danger'}">${data.message}</div>`;
+        
+        if (data.success) {
+            this.reset();
+        }
+    })
+    .catch(error => {
+        messageDiv.innerHTML = '<div class="alert alert-danger">❌ Erreur de connexion</div>';
+    });
+});
+</script>
+    
+    <!-- Messages de statut -->
+    <div id="newsletterMessage" class="mt-2" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <!-- Copyright -->
+    <div class="row py-3 border-top border-secondary">
+        <div class="col-12 text-center">
+            <p class="text-white-50 mb-0">
+                © AJADD - Association de la Jeunesse en Action pour le Développement Durable. Tous droits réservés.
+            </p>
+        </div>
+    </div>
+</section>
+
+  <!-- Votre footer existant ici -->
+
+  <!-- Scripts -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/aos.js"></script>
+  <script>
+    // Initialisation d'AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+
+    // Animation au défilement améliorée
+    function initScrollAnimations() {
+      const fadeElements = document.querySelectorAll('.fade-up');
+      const staggerElements = document.querySelectorAll('.stagger-item');
+      
+      function checkVisibility() {
+        fadeElements.forEach((element, index) => {
+          const elementTop = element.getBoundingClientRect().top;
+          const elementBottom = element.getBoundingClientRect().bottom;
+          
+          if (elementTop < window.innerHeight - 100 && elementBottom > 0) {
+            setTimeout(() => {
+              element.classList.add('visible');
+            }, index * 200);
+          }
+        });
+        
+        staggerElements.forEach((element, index) => {
+          const elementTop = element.getBoundingClientRect().top;
+          const elementBottom = element.getBoundingClientRect().bottom;
+          
+          if (elementTop < window.innerHeight - 100 && elementBottom > 0) {
+            setTimeout(() => {
+              element.classList.add('visible');
+            }, index * 150);
+          }
+        });
+      }
+
+      window.addEventListener('scroll', checkVisibility);
+      window.addEventListener('load', checkVisibility);
+    }
+
+// Gestion du formulaire de contact
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Vérifier que le champ honeypot est vide
+    if (document.getElementById('honeypot').value !== '') {
+        alert('Suspicion de spam détectée.');
+        return;
+    }
+    
+    // Mettre à jour le timestamp juste avant l'envoi
+    document.getElementById('formTimestamp').value = Math.floor(Date.now() / 1000);
+    console.log('Timestamp avant envoi:', document.getElementById('formTimestamp').value);
+    
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    // Effet de chargement
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Envoi en cours...';
+    submitBtn.disabled = true;
+    
+    // Récupération des données du formulaire
+    const formData = new FormData(this);
+    
+    // Envoi des données au serveur
+    fetch('process-contact-simple.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Succès
+            submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Message envoyé !';
+            submitBtn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+            
+            setTimeout(() => {
+                alert('🎉 ' + data.message);
+                
+                // Réinitialisation
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                submitBtn.style.background = '';
+                
+                // Régénérer le timestamp et token pour le prochain envoi
+                document.getElementById('formTimestamp').value = Math.floor(Date.now() / 1000);
+                const newToken = generateCSRFToken();
+                document.getElementById('csrfToken').value = newToken;
+                sessionStorage.setItem('csrf_token', newToken);
+                
+                console.log('Formulaire réinitialisé. Nouveau timestamp:', document.getElementById('formTimestamp').value);
+            }, 1000);
+        } else {
+            // Erreur
+            throw new Error(data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+        alert('❌ Erreur: ' + error.message);
+        
+        // Réinitialisation du bouton
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        // Régénérer le timestamp en cas d'erreur
+        document.getElementById('formTimestamp').value = Math.floor(Date.now() / 1000);
+    });
+});
+    // Effets interactifs sur les champs du formulaire
+    document.querySelectorAll('.form-control').forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentElement.classList.add('focused');
+      });
+      
+      input.addEventListener('blur', function() {
+        if (this.value === '') {
+          this.parentElement.classList.remove('focused');
+        }
+      });
+    });
+
+    // Navigation fluide
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', function() {
+      initScrollAnimations();
+      
+      // Ajouter la classe stagger-item aux éléments appropriés
+      document.querySelectorAll('.contact-card').forEach((card, index) => {
+        card.classList.add('stagger-item');
+      });
+    });
+    // Au chargement de la page, initialiser les tokens
+document.addEventListener('DOMContentLoaded', function() {
+    // Générer le timestamp (moment du chargement de la page)
+    document.getElementById('formTimestamp').value = Math.floor(Date.now() / 1000);
+    
+    // Générer ou récupérer le token CSRF
+    let csrfToken = sessionStorage.getItem('csrf_token');
+    if (!csrfToken) {
+        csrfToken = generateCSRFToken();
+        sessionStorage.setItem('csrf_token', csrfToken);
+    }
+    document.getElementById('csrfToken').value = csrfToken;
+    
+    console.log('Formulaire initialisé. Timestamp:', document.getElementById('formTimestamp').value);
+});
+
+// Fonction pour régénérer le timestamp juste avant l'envoi
+function prepareFormSubmission() {
+    // Mettre à jour le timestamp juste avant l'envoi
+    document.getElementById('formTimestamp').value = Math.floor(Date.now() / 1000);
+    return true;
+}
+  </script>
+</body>
+</html>

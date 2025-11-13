@@ -1,0 +1,1109 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AJADD - Association de la Jeunesse en Action pour le Développement Durable au Togo : éducation, santé, cohésion sociale, entrepreneuriat et actions citoyennes au service des communautés." />
+  
+  <!-- FONT AWESOME LOCAL -->
+  <link rel="stylesheet" href="fontawesome/css/all.min.css">
+  
+  <!-- BOOTSTRAP LOCAL -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  
+  <!-- AOS LOCAL -->
+  <link rel="stylesheet" href="css/aos.css">
+  
+  <!-- TES CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/footer.css">
+  
+  <title>Blog-Association de la Jeunesse en Action pour le Développement Durable AJADD</title>
+
+  <style>
+    /* Styles spécifiques pour la page blog */
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #27ae60;
+      --accent-color: #f1c40f;
+      --dark-color: #2c3e50;
+      --light-color: #ecf0f1;
+    }
+  </style>
+</head>
+<script src="js/newsletter.js"></script>
+
+<body>
+   <nav class="navbar navbar-expand-lg sticky-top border-bottom" id="nav_bar">
+    <div class="container-fluid px-md-5">
+      <a class="navbar-brand" href="#"><img src="images/Logo AJADD.PNG" alt="" height="75px" id="nav_img" /></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler"><i class="fa-solid fa-bars"></i></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end text-center pe-3" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item" id="nav_a1">
+            <a class="nav-link" href="ajad.html">Accueil</a>
+          </li>
+          <li class="nav-item" id="nav_a2">
+            <a class="nav-link" href="apropos.html">À propos</a>
+          </li>
+          <li class="nav-item" id="nav_a3">
+            <a class="nav-link" href="causes.html">Causes</a>
+          </li>
+          <li class="nav-item" id="nav_a4">
+            <a class="nav-link active" href="blog.html">Actualités</a>
+          </li>
+          <li class="nav-item" id="nav_a5">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item" id="nav_a5">
+            <a class="nav-link" href="Adhésion.html">Adhérer</a>
+          </li>
+          <li class="nav-item" id="nav_a6">
+            <a class="nav-link" href="donate.html">Faire un don</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="blog-hero">
+    <div class="container">
+      <h1 class="display-4 fw-bold mb-4">Blog AJADD</h1>
+      <p class="lead mb-4">Actualités, conseils pratiques et témoignages sur nos actions pour le développement durable au Togo.</p>
+      <form class="d-flex justify-content-center" id="searchForm">
+        <div class="input-group w-75">
+          <input type="text" class="form-control" id="searchInput" placeholder="Rechercher un article...">
+          <button class="btn btn-warning" type="submit">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <section class="container mt-4">
+    <div class="row">
+      <div class="col-12">
+        <ul class="nav nav-tabs justify-content-center" id="blogTabs">
+          <li class="nav-item">
+            <a class="nav-link active" data-bs-toggle="tab" href="#articlesTab">Articles</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#galleryTab">Galerie Photos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#videosTab">Vidéos</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Content -->
+  <section class="py-5">
+    <div class="container">
+      <div class="tab-content">
+        
+        <!-- Onglet Articles -->
+        <div class="tab-pane fade show active" id="articlesTab">
+          <!-- Back to blog button (shown when viewing single article) -->
+          <div class="back-to-blog" id="backToBlog" style="display: none;">
+            <button class="btn btn-outline-primary" id="backButton">
+              <i class="fas fa-arrow-left me-2"></i> Retour au blog
+            </button>
+          </div>
+          
+          <!-- Single Article View -->
+          <div class="article-full" id="articleFull">
+            <!-- Content will be populated by JavaScript -->
+          </div>
+          
+          <!-- Blog Listing View -->
+          <div id="blogListing">
+            <div class="row">
+              <!-- Main Blog Content -->
+              <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <h3 id="pageTitle">Articles Récents</h3>
+                  <div id="activeFilters" class="d-none">
+                    <span class="dashboard-badge me-2" id="searchFilterBadge"></span>
+                    <span class="dashboard-badge me-2" id="categoryFilterBadge"></span>
+                    <span class="dashboard-badge me-2" id="tagFilterBadge"></span>
+                    <button class="btn btn-sm btn-outline-secondary" id="clearFilters">
+                      <i class="fas fa-times me-1"></i> Effacer
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="row" id="articlesContainer">
+                  <!-- Articles will be populated by JavaScript -->
+                </div>
+                
+                <!-- No Results Message -->
+                <div class="no-results" id="noResults">
+                  <i class="fas fa-search fa-3x mb-3 text-muted"></i>
+                  <h4>Aucun article trouvé</h4>
+                  <p class="text-muted">Essayez de modifier vos critères de recherche</p>
+                </div>
+                
+                <!-- Pagination -->
+                <nav aria-label="Page navigation" class="mt-5" id="paginationContainer">
+                  <ul class="pagination justify-content-center" id="pagination">
+                    <!-- Pagination will be populated by JavaScript -->
+                  </ul>
+                </nav>
+              </div>
+              
+              <!-- Sidebar -->
+              <div class="col-lg-4">
+                <!-- About Widget -->
+                <div class="sidebar-widget" data-aos="fade-left">
+                  <h4 class="mb-3">À propos du blog</h4>
+                  <p>Ce blog est votre source d'information sur nos actions, conseils pratiques et témoignages inspirants autour du développement durable au Togo.</p>
+                  <div class="d-grid">
+                    <a href="apropos.html" class="btn btn-primary">En savoir plus sur l'AJADD</a>
+                  </div>
+                </div>
+                
+                <!-- Categories Widget -->
+                <div class="sidebar-widget" data-aos="fade-left" data-aos-delay="100">
+                  <h4 class="mb-3">Catégories</h4>
+                  <ul class="category-list" id="categoriesList">
+                    <!-- Categories will be populated by JavaScript -->
+                  </ul>
+                </div>
+                
+                <!-- Popular Posts Widget -->
+                <div class="sidebar-widget" data-aos="fade-left" data-aos-delay="200">
+                  <h4 class="mb-3">Articles Populaires</h4>
+                  <div id="popularArticles">
+                    <!-- Popular articles will be populated by JavaScript -->
+                  </div>
+                </div>
+                
+                <!-- Tags Widget -->
+                <div class="sidebar-widget" data-aos="fade-left" data-aos-delay="300">
+                  <h4 class="mb-3">Mots-clés</h4>
+                  <div class="tag-list" id="tagsList">
+                    <!-- Tags will be populated by JavaScript -->
+                  </div>
+                </div>
+                
+                <!-- Newsletter Widget -->
+                <div class="sidebar-widget bg-primary text-white" data-aos="fade-left" data-aos-delay="400">
+                  <h4 class="mb-3">Newsletter</h4>
+                  <p>Abonnez-vous pour recevoir nos derniers articles et actualités.</p>
+                  <form class="newsletter-form" id="newsletterForm">
+    <div class="input-group mb-2">
+        <input type="text" class="form-control" name="prenom" 
+               placeholder="Votre prénom" required>
+        <input type="email" class="form-control" name="email" 
+               placeholder="votre.email@exemple.com" required>
+        <button class="btn btn-warning" type="submit">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+</form>
+
+<script>
+document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const messageDiv = document.getElementById('newsletterMessage');
+    
+    messageDiv.style.display = 'block';
+    messageDiv.innerHTML = '<div class="alert alert-info">⏳ Envoi en cours...</div>';
+    
+    // UTILISER LE FICHIER PHPMailer
+    fetch('newsletter-phpmailer.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        messageDiv.innerHTML = `<div class="alert ${data.success ? 'alert-success' : 'alert-danger'}">${data.message}</div>`;
+        
+        if (data.success) {
+            this.reset();
+        }
+    })
+    .catch(error => {
+        messageDiv.innerHTML = '<div class="alert alert-danger">❌ Erreur de connexion</div>';
+    });
+});
+</script>
+    <!-- Messages de statut -->
+    <div id="newsletterMessage" class="mt-2" style="display: none;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Onglet Galerie Photos -->
+        <div class="tab-pane fade" id="galleryTab">
+          <div class="row mb-4">
+            <div class="col-12">
+              <h2 class="text-center mb-4">Galerie Photos AJADD</h2>
+              <p class="text-center text-muted mb-4">Découvrez nos actions en images</p>
+              <div class="text-center mb-4">
+                <button class="btn btn-outline-primary m-1 active" data-filter="all">Toutes</button>
+                <button class="btn btn-outline-primary m-1" data-filter="formations">Formations</button>
+                <button class="btn btn-outline-primary m-1" data-filter="evenements">Événements</button>
+                <button class="btn btn-outline-primary m-1" data-filter="projets">Projets</button>
+                <button class="btn btn-outline-primary m-1" data-filter="communauté">Communauté</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" id="galleryContainer">
+            <!-- Les photos seront chargées ici par JavaScript -->
+          </div>
+        </div>
+
+        <!-- Onglet Vidéos -->
+        <div class="tab-pane fade" id="videosTab">
+          <div class="row">
+            <div class="col-12">
+              <h2 class="text-center mb-4">Vidéos AJADD</h2>
+              <p class="text-center text-muted mb-4">Retrouvez nos vidéos sur YouTube</p>
+            </div>
+          </div>
+          <div class="row" id="videosContainer">
+            <!-- Vidéos seront chargées ici par JavaScript -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-img" id="lightboxImg">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- Footer -->
+  <link rel="stylesheet" href="css/footer.css">
+   
+<section class="container-fluid text-center text-md-start" id="footer">
+    <div class="row py-5">
+        <!-- Colonne Logo et Description -->
+        <div class="col-md-4 ps-md-5">
+            <div class="d-flex align-items-center ps-md-5 mb-3">
+                <div class="bg-white rounded-circle p-2 me-3">
+                    <img src="images/Logo AJADD.PNG" alt="Logo AJADD" class="img-fluid" style="width: 60px; height: auto;" />
+                </div>
+                <div>
+                    <span class="ajadd-title" style="font-size: 1.8rem; font-weight: bold;">
+                        <span style="color: #3498db;">A</span>
+                        <span style="color: #27ae60;">J</span>
+                        <span style="color: #f1c40f;">A</span>
+                        <span style="color: #e74c3c;">D</span>
+                        <span style="color: #8b4513;">D</span>
+                    </span>
+                </div>
+            </div>
+            <p class="pt-3 ps-md-5 pe-md-4 text-white" style="font-weight: bold;">
+                L'Association de la Jeunesse en Action pour le Développement Durable
+                œuvre pour l'épanouissement intégral des jeunes togolais à travers
+                des actions civiques, économiques et sociales.
+            </p>
+            
+            <div class="contact-info ps-md-5 mt-4">
+                <p class="text-white mb-2">
+                    <i class="fas fa-map-marker-alt me-2"></i> Siège: Lomé, Togo
+                </p>
+                <p class="text-white mb-2">
+                    <i class="fas fa-phone me-2"></i> +228 XX XX XX XX
+                </p>
+                <p class="text-white mb-2">
+                    <i class="fas fa-envelope me-2"></i> contact@ajadd.tg
+                </p>
+            </div>
+        </div>
+
+        <!-- Colonne Liens Rapides -->
+        <div class="col-md-2 mb-4">
+            <h5 class="fw-bold text-white">Fonctionnalités</h5>
+            <hr class="footer-divider">
+            <ul class="list-unstyled">
+                <li><a href="apropos.html" class="footer-link">A Propos</a></li>
+                <li><a href="fonctionnalités/temoignages.html" class="footer-link">Témoignages</a></li>
+                <li><a href="fonctionnalités/cdtions.html" class="footer-link">Conditions d'Utilisation</a></li>
+                <li><a href="fonctionnalités/cfinde.html" class="footer-link">Confidentialités</a></li>
+                <li><a href="contact.html" class="footer-link">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne Ressources -->
+        <div class="col-md-2 mb-4">
+            <h5 class="fw-bold text-white">Ressources</h5>
+            <hr class="footer-divider">
+            <ul class="list-unstyled">
+                <li><a href="#" class="footer-link">Documents Officiels</a></li>
+                <li><a href="#" class="footer-link">Guides et Politiques</a></li>
+                <li><a href="#" class="footer-link">Publications Annuelles</a></li>
+                <li><a href="#" class="footer-link">Initiatives Actuelles</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne Suivez-nous + Newsletter -->
+        <div class="col-md-4 mb-4 pe-md-5">
+            <h5 class="fw-bold text-white">Suivez-nous</h5>
+            <hr class="footer-divider">
+            <div class="mb-4 social-icons">
+                <a href="#" class="social" title="Facebook" style="background-color: #1877F2; /* Bleu Facebook */
+    color: white;
+"> 
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social" title="Twitter" style="background-color: #1DA1F2; /* Bleu Twitter */
+    color: white;">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social" title="Instagram" style=" background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); /* Dégradé Instagram */
+    color: white;">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social" title="YouTube" style=" background-color: #FF0000; /* Rouge YouTube */
+    color: white;">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="social" title="LinkedIn" style="background-color: #0077B5; /* Bleu LinkedIn */
+    color: white;">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+
+            <h5 class="fw-bold mt-4 text-white">Newsletter</h5>
+            <hr class="footer-divider">
+            <p class="text-white-50 mb-3">Abonnez-vous pour recevoir nos dernières actualités</p>
+         <form class="newsletter-form" id="newsletterForm">
+    <div class="input-group mb-2">
+        <input type="text" class="form-control" name="prenom" 
+               placeholder="Votre prénom" required>
+        <input type="email" class="form-control" name="email" 
+               placeholder="votre.email@exemple.com" required>
+        <button class="btn btn-warning" type="submit">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+</form>
+
+<script>
+document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const messageDiv = document.getElementById('newsletterMessage');
+    
+    messageDiv.style.display = 'block';
+    messageDiv.innerHTML = '<div class="alert alert-info">⏳ Envoi en cours...</div>';
+    
+    // UTILISER LE FICHIER PHPMailer
+    fetch('newsletter-phpmailer.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        messageDiv.innerHTML = `<div class="alert ${data.success ? 'alert-success' : 'alert-danger'}">${data.message}</div>`;
+        
+        if (data.success) {
+            this.reset();
+        }
+    })
+    .catch(error => {
+        messageDiv.innerHTML = '<div class="alert alert-danger">❌ Erreur de connexion</div>';
+    });
+});
+</script>
+    
+    <!-- Messages de statut -->
+    <div id="newsletterMessage" class="mt-2" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <!-- Copyright -->
+    <div class="row py-3 border-top border-secondary">
+        <div class="col-12 text-center">
+            <p class="text-white-50 mb-0">
+                © AJADD - Association de la Jeunesse en Action pour le Développement Durable. Tous droits réservés.
+            </p>
+        </div>
+    </div>
+</section>
+
+
+  <!-- BOOTSTRAP JS LOCAL -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  
+  <!-- AOS JS LOCAL -->
+  <script src="js/aos.js"></script>
+  
+  <!-- TON SCRIPT JS -->
+  <script src="js/script.js"></script>
+  
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 800,
+      once: true
+    });
+    
+    // Sample blog data
+    const blogData = [
+      {
+        id: 1,
+        title: "Notre campagne de reboisement 2023 : 5000 arbres plantés",
+        excerpt: "Retour sur notre dernière initiative de reboisement qui a mobilisé plus de 200 jeunes bénévoles dans la région des Plateaux. Cette action s'inscrit dans notre programme de lutte contre la déforestation et le changement climatique.",
+        content: `
+          <h2>Notre campagne de reboisement 2023 : 5000 arbres plantés</h2>
+          <p class="blog-meta"><i class="far fa-calendar me-1"></i> 15 Mars 2023 | <i class="far fa-user me-1"></i> Par Koffi A.</p>
+          <img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Plantation d'arbres" class="img-fluid mb-4">
+          <p>Notre campagne de reboisement 2023 a été un véritable succès ! Grâce à la mobilisation de plus de 200 jeunes bénévoles, nous avons pu planter 5000 arbres dans la région des Plateaux au Togo.</p>
+          <p>Cette initiative s'inscrit dans notre programme de lutte contre la déforestation et le changement climatique. Les espèces plantées ont été soigneusement sélectionnées pour leur adaptation au climat local et leur contribution à la biodiversité.</p>
+          <h3>Un engagement communautaire fort</h3>
+          <p>La particularité de cette campagne a été l'implication active des communautés locales. Les chefs traditionnels, les autorités locales et les populations se sont mobilisés aux côtés de nos jeunes bénévoles.</p>
+          <p>Des sessions de sensibilisation ont été organisées pour expliquer l'importance des arbres dans la préservation des sols, la régulation du climat et la protection de la biodiversité.</p>
+          <h3>Perspectives futures</h3>
+          <p>Nous prévoyons de poursuivre cette initiative avec un programme d'entretien des plants et de monitoring de leur croissance. L'objectif est d'atteindre un taux de survie d'au moins 80%.</p>
+          <p>Notre prochaine campagne est prévue pour la saison des pluies 2024, avec l'ambition de planter 10 000 arbres supplémentaires.</p>
+        `,
+        category: "Environnement",
+        tags: ["reboisement", "écologie", "biodiversité", "jeunesse", "Togo"],
+        date: "2023-03-15",
+        author: "Koffi A.",
+        image: "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+        popular: true
+      },
+      {
+        id: 2,
+        title: "Formation en entrepreneuriat vert : 15 nouveaux projets lancés",
+        excerpt: "Découvrez comment notre programme de formation a permis à 15 jeunes entrepreneurs de développer des projets durables qui répondent aux défis environnementaux et sociaux de leur communauté.",
+        content: `
+          <h2>Formation en entrepreneuriat vert : 15 nouveaux projets lancés</h2>
+          <p class="blog-meta"><i class="far fa-calendar me-1"></i> 28 Février 2023 | <i class="far fa-user me-1"></i> Par Amélie D.</p>
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Atelier de formation" class="img-fluid mb-4">
+          <p>Notre programme de formation en entrepreneuriat vert a permis à 15 jeunes entrepreneurs de lancer des projets innovants et durables. Ces initiatives répondent aux défis environnementaux et sociaux de leurs communautés.</p>
+          <p>Pendant 3 mois, les participants ont bénéficié de formations théoriques et pratiques sur les principes de l'économie verte, la gestion de projet, le marketing durable et la recherche de financement.</p>
+          <h3>Des projets variés et innovants</h3>
+          <p>Parmi les projets développés, on compte :</p>
+          <ul>
+            <li>Une entreprise de transformation de déchets plastiques en matériaux de construction</li>
+            <li>Une ferme agroécologique spécialisée dans la production de spiruline</li>
+            <li>Un service de livraison à vélo écologique</li>
+            <li>Une plateforme de vente de produits locaux et biologiques</li>
+          </ul>
+          <h3>Accompagnement continu</h3>
+          <p>L'AJADD continue d'accompagner ces jeunes entrepreneurs grâce à un programme de mentorat et un accès à un réseau de partenaires techniques et financiers.</p>
+          <p>Notre objectif est de créer un écosystème favorable à l'entrepreneuriat vert au Togo, capable de générer des emplois durables tout en préservant l'environnement.</p>
+        `,
+        category: "Entrepreneuriat",
+        tags: ["entrepreneuriat", "formation", "innovation", "durabilité", "jeunesse"],
+        date: "2023-02-28",
+        author: "Amélie D.",
+        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+        popular: true
+      },
+      {
+        id: 3,
+        title: "Sensibilisation au développement durable dans les écoles primaires",
+        excerpt: "Comment nous avons formé plus de 500 élèves aux enjeux environnementaux à travers des ateliers ludiques et interactifs qui les ont initiés aux gestes écocitoyens.",
+        content: `
+          <h2>Sensibilisation au développement durable dans les écoles primaires</h2>
+          <p class="blog-meta"><i class="far fa-calendar me-1"></i> 10 Février 2023 | <i class="far fa-user me-1"></i> Par Jean K.</p>
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Enfants en atelier" class="img-fluid mb-4">
+          <p>Notre programme de sensibilisation au développement durable dans les écoles primaires a touché plus de 500 élèves cette année. À travers des ateliers ludiques et interactifs, nous avons initié les enfants aux enjeux environnementaux et aux gestes écocitoyens.</p>
+          <p>Les ateliers étaient adaptés à l'âge des enfants et utilisaient des méthodes pédagogiques variées : jeux, contes, expériences scientifiques, activités manuelles.</p>
+          <h3>Des thèmes variés</h3>
+          <p>Les ateliers abordaient différents thèmes :</p>
+          <ul>
+            <li>La préservation de l'eau</li>
+            <li>La gestion des déchets</li>
+            <li>La protection de la biodiversité</li>
+            <li>Les économies d'énergie</li>
+          </ul>
+          <h3>Impact et perspectives</h3>
+          <p>L'évaluation de notre programme montre une nette amélioration des connaissances et des comportements des enfants vis-à-vis de l'environnement. Beaucoup sont devenus des "ambassadeurs écocitoyens" dans leur famille.</p>
+          <p>Nous prévoyons d'étendre ce programme à 20 nouvelles écoles l'année prochaine et de développer des supports pédagogiques adaptés au contexte togolais.</p>
+        `,
+        category: "Éducation",
+        tags: ["éducation", "sensibilisation", "enfants", "écocitoyenneté", "école"],
+        date: "2023-02-10",
+        author: "Jean K.",
+        image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+        popular: false
+      }
+    ];
+
+    // Gallery data
+    const galleryData = [
+      {
+        id: 1,
+        image: "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+        title: "Formation entrepreneuriat vert",
+        category: "formations",
+        date: "2023-03-15"
+      },
+      {
+        id: 2,
+        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+        title: "Atelier pratique",
+        category: "formations",
+        date: "2023-02-28"
+      },
+      {
+        id: 3,
+        image: "https://images.unsplash.com/photo-1604871588853-2f3135b5d418?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+        title: "Nettoyage communautaire",
+        category: "evenements",
+        date: "2023-01-05"
+      },
+      {
+        id: 4,
+        image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+        title: "Sensibilisation écoles",
+        category: "projets",
+        date: "2023-02-10"
+      },
+      {
+        id: 5,
+        image: "https://images.unsplash.com/photo-1589156191108-c762ff4b96ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+        title: "Portrait entrepreneuse",
+        category: "communauté",
+        date: "2023-01-25"
+      },
+      {
+        id: 6,
+        image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+        title: "Gestes écologiques",
+        category: "projets",
+        date: "2023-01-15"
+      }
+    ];
+
+    // Videos data
+    const videosData = [
+      {
+        id: 1,
+        title: "Présentation AJADD",
+        youtubeId: "dQw4w9WgXcQ",
+        description: "Découvrez notre association en 3 minutes"
+      },
+      {
+        id: 2,
+        title: "Témoignages de bénéficiaires",
+        youtubeId: "dQw4w9WgXcQ",
+        description: "Ils parlent de leur expérience avec l'AJADD"
+      },
+      {
+        id: 3,
+        title: "Projet de reboisement",
+        youtubeId: "dQw4w9WgXcQ",
+        description: "Notre campagne de plantation d'arbres 2023"
+      }
+    ];
+
+    // Current state
+    let currentPage = 1;
+    const articlesPerPage = 4;
+    let currentSearchTerm = '';
+    let currentCategory = 'all';
+    let currentTag = 'all';
+
+    // DOM elements
+    const articlesContainer = document.getElementById('articlesContainer');
+    const paginationContainer = document.getElementById('paginationContainer');
+    const pagination = document.getElementById('pagination');
+    const noResults = document.getElementById('noResults');
+    const searchForm = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+    const categoriesList = document.getElementById('categoriesList');
+    const popularArticles = document.getElementById('popularArticles');
+    const tagsList = document.getElementById('tagsList');
+    const articleFull = document.getElementById('articleFull');
+    const blogListing = document.getElementById('blogListing');
+    const backToBlog = document.getElementById('backToBlog');
+    const backButton = document.getElementById('backButton');
+    const newsletterForm = document.getElementById('newsletterForm');
+    const activeFilters = document.getElementById('activeFilters');
+    const searchFilterBadge = document.getElementById('searchFilterBadge');
+    const categoryFilterBadge = document.getElementById('categoryFilterBadge');
+    const tagFilterBadge = document.getElementById('tagFilterBadge');
+    const clearFilters = document.getElementById('clearFilters');
+    const pageTitle = document.getElementById('pageTitle');
+    const galleryContainer = document.getElementById('galleryContainer');
+    const videosContainer = document.getElementById('videosContainer');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.querySelector('.lightbox-close');
+
+    // Initialize the blog
+    function initBlog() {
+      displayArticles();
+      setupCategories();
+      setupPopularArticles();
+      setupTags();
+      setupGallery();
+      setupVideos();
+      setupEventListeners();
+      updateActiveFilters();
+    }
+
+    // Display articles based on current filters
+    function displayArticles() {
+      const filteredArticles = filterArticles();
+      const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
+      
+      if (filteredArticles.length === 0) {
+        articlesContainer.style.display = 'none';
+        paginationContainer.style.display = 'none';
+        noResults.style.display = 'block';
+        return;
+      }
+      
+      articlesContainer.style.display = 'block';
+      paginationContainer.style.display = 'block';
+      noResults.style.display = 'none';
+      
+      const startIndex = (currentPage - 1) * articlesPerPage;
+      const endIndex = startIndex + articlesPerPage;
+      const articlesToShow = filteredArticles.slice(startIndex, endIndex);
+      
+      articlesContainer.innerHTML = '';
+      
+      articlesToShow.forEach(article => {
+        const articleElement = createArticleElement(article);
+        articlesContainer.appendChild(articleElement);
+      });
+      
+      setupPagination(totalPages);
+      updateActiveFilters();
+    }
+
+    // Filter articles based on search term, category and tag
+    function filterArticles() {
+      return blogData.filter(article => {
+        const matchesSearch = currentSearchTerm === '' || 
+          article.title.toLowerCase().includes(currentSearchTerm.toLowerCase()) ||
+          article.excerpt.toLowerCase().includes(currentSearchTerm.toLowerCase()) ||
+          article.content.toLowerCase().includes(currentSearchTerm.toLowerCase());
+        
+        const matchesCategory = currentCategory === 'all' || article.category === currentCategory;
+        const matchesTag = currentTag === 'all' || article.tags.includes(currentTag);
+        
+        return matchesSearch && matchesCategory && matchesTag;
+      });
+    }
+
+    // Create article element for listing
+    function createArticleElement(article) {
+      const col = document.createElement('div');
+      col.className = 'col-md-6 mb-4';
+      col.setAttribute('data-aos', 'fade-up');
+      
+      const formattedDate = new Date(article.date).toLocaleDateString('fr-FR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      
+      col.innerHTML = `
+        <div class="card blog-card">
+          <div class="position-relative">
+            <div class="blog-img-container">
+              <img src="${article.image}" class="blog-img" alt="${article.title}">
+            </div>
+            <div class="blog-category">${article.category}</div>
+          </div>
+          <div class="card-body">
+            <div class="blog-meta mb-2">
+              <i class="far fa-calendar me-1"></i> ${formattedDate}
+              <i class="far fa-user ms-3 me-1"></i> Par ${article.author}
+            </div>
+            <h5 class="card-title">${highlightSearchTerm(article.title)}</h5>
+            <p class="card-text blog-excerpt">${highlightSearchTerm(article.excerpt)}</p>
+            <div class="article-tags mb-3">
+              ${article.tags.map(tag => `<span class="badge bg-secondary tag-badge" data-tag="${tag}">${tag}</span>`).join('')}
+            </div>
+            <button class="btn btn-outline-primary btn-sm read-more" data-id="${article.id}">Lire la suite</button>
+          </div>
+        </div>
+      `;
+      
+      return col;
+    }
+
+    // Highlight search term in text
+    function highlightSearchTerm(text) {
+      if (!currentSearchTerm) return text;
+      
+      const regex = new RegExp(`(${currentSearchTerm})`, 'gi');
+      return text.replace(regex, '<span class="search-highlight">$1</span>');
+    }
+
+    // Setup pagination
+    function setupPagination(totalPages) {
+      pagination.innerHTML = '';
+      
+      if (totalPages <= 1) {
+        paginationContainer.style.display = 'none';
+        return;
+      }
+      
+      paginationContainer.style.display = 'block';
+      
+      // Previous button
+      const prevLi = document.createElement('li');
+      prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+      prevLi.innerHTML = `<a class="page-link" href="#" data-page="${currentPage - 1}">Précédent</a>`;
+      pagination.appendChild(prevLi);
+      
+      // Page numbers
+      for (let i = 1; i <= totalPages; i++) {
+        const pageLi = document.createElement('li');
+        pageLi.className = `page-item ${i === currentPage ? 'active' : ''}`;
+        pageLi.innerHTML = `<a class="page-link" href="#" data-page="${i}">${i}</a>`;
+        pagination.appendChild(pageLi);
+      }
+      
+      // Next button
+      const nextLi = document.createElement('li');
+      nextLi.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
+      nextLi.innerHTML = `<a class="page-link" href="#" data-page="${currentPage + 1}">Suivant</a>`;
+      pagination.appendChild(nextLi);
+    }
+
+    // Setup categories in sidebar
+    function setupCategories() {
+      const categories = [...new Set(blogData.map(article => article.category))];
+      
+      categoriesList.innerHTML = '';
+      
+      // All categories option
+      const allLi = document.createElement('li');
+      allLi.innerHTML = `<a href="#" class="${currentCategory === 'all' ? 'fw-bold' : ''}" data-category="all">Toutes les catégories <span class="badge bg-primary float-end">${blogData.length}</span></a>`;
+      categoriesList.appendChild(allLi);
+      
+      categories.forEach(category => {
+        const count = blogData.filter(article => article.category === category).length;
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="#" class="${currentCategory === category ? 'fw-bold' : ''}" data-category="${category}">${category} <span class="badge bg-primary float-end">${count}</span></a>`;
+        categoriesList.appendChild(li);
+      });
+    }
+
+    // Setup popular articles in sidebar
+    function setupPopularArticles() {
+      const popular = blogData.filter(article => article.popular);
+      
+      popularArticles.innerHTML = '';
+      
+      popular.forEach(article => {
+        const formattedDate = new Date(article.date).toLocaleDateString('fr-FR', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+        
+        const div = document.createElement('div');
+        div.className = 'd-flex mb-3';
+        div.innerHTML = `
+          <img src="${article.image}" alt="${article.title}" class="flex-shrink-0 me-3" style="width: 80px; height: 60px; object-fit: cover;">
+          <div>
+            <h6 class="mb-1"><a href="#" class="text-decoration-none read-more" data-id="${article.id}">${article.title}</a></h6>
+            <small class="text-muted">${formattedDate}</small>
+          </div>
+        `;
+        popularArticles.appendChild(div);
+      });
+    }
+
+    // Setup tags in sidebar
+    function setupTags() {
+      const allTags = blogData.flatMap(article => article.tags);
+      const uniqueTags = [...new Set(allTags)];
+      
+      tagsList.innerHTML = '';
+      
+      // All tags option
+      const allTag = document.createElement('a');
+      allTag.href = '#';
+      allTag.textContent = 'Tous';
+      allTag.className = currentTag === 'all' ? 'active' : '';
+      allTag.setAttribute('data-tag', 'all');
+      tagsList.appendChild(allTag);
+      
+      uniqueTags.forEach(tag => {
+        const tagElement = document.createElement('a');
+        tagElement.href = '#';
+        tagElement.textContent = tag;
+        tagElement.className = currentTag === tag ? 'active' : '';
+        tagElement.setAttribute('data-tag', tag);
+        tagsList.appendChild(tagElement);
+      });
+    }
+
+    // Setup gallery
+    function setupGallery() {
+      displayGalleryItems();
+      setupGalleryFilters();
+      setupLightbox();
+    }
+
+    function displayGalleryItems(filter = 'all') {
+      const filteredItems = filter === 'all' ? galleryData : galleryData.filter(item => item.category === filter);
+      
+      galleryContainer.innerHTML = filteredItems.map(item => `
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="${item.category}">
+          <img src="${item.image}" alt="${item.title}" class="gallery-img">
+          <div class="gallery-overlay">
+            <h5>${item.title}</h5>
+            <small>${new Date(item.date).toLocaleDateString('fr-FR')}</small>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setupGalleryFilters() {
+      document.querySelectorAll('[data-filter]').forEach(button => {
+        button.addEventListener('click', function() {
+          // Active le bouton
+          document.querySelectorAll('[data-filter]').forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Filtre la galerie
+          const filter = this.getAttribute('data-filter');
+          displayGalleryItems(filter);
+        });
+      });
+    }
+
+    function setupLightbox() {
+      document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('gallery-img')) {
+          const item = e.target.closest('.gallery-item');
+          const imgSrc = e.target.src;
+          const title = item.querySelector('h5').textContent;
+          
+          lightboxImg.src = imgSrc;
+          lightboxCaption.textContent = title;
+          lightbox.style.display = 'flex';
+        }
+      });
+
+      lightboxClose.addEventListener('click', () => lightbox.style.display = 'none');
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.style.display = 'none';
+      });
+    }
+
+    // Setup videos
+    function setupVideos() {
+      videosContainer.innerHTML = videosData.map(video => `
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="card h-100">
+            <div class="ratio ratio-16x9">
+              <iframe src="https://www.youtube.com/embed/${video.youtubeId}" 
+                      title="${video.title}" 
+                      allowfullscreen>
+              </iframe>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">${video.title}</h5>
+              <p class="card-text">${video.description}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Display full article
+    function displayFullArticle(articleId) {
+      const article = blogData.find(a => a.id === parseInt(articleId));
+      
+      if (!article) return;
+      
+      articleFull.innerHTML = `
+        <div class="row">
+          <div class="col-12">
+            ${article.content}
+            <div class="article-tags mt-4">
+              <strong>Mots-clés :</strong>
+              ${article.tags.map(tag => `<span class="badge bg-secondary tag-badge" data-tag="${tag}">${tag}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      
+      blogListing.style.display = 'none';
+      articleFull.style.display = 'block';
+      backToBlog.style.display = 'block';
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Update active filters display
+    function updateActiveFilters() {
+      const hasFilters = currentSearchTerm || currentCategory !== 'all' || currentTag !== 'all';
+      
+      if (hasFilters) {
+        activeFilters.classList.remove('d-none');
+        
+        // Update page title
+        pageTitle.textContent = 'Articles Filtres';
+        
+        // Update filter badges
+        if (currentSearchTerm) {
+          searchFilterBadge.textContent = `Recherche: "${currentSearchTerm}"`;
+          searchFilterBadge.style.display = 'inline-block';
+        } else {
+          searchFilterBadge.style.display = 'none';
+        }
+        
+        if (currentCategory !== 'all') {
+          categoryFilterBadge.textContent = `Catégorie: ${currentCategory}`;
+          categoryFilterBadge.style.display = 'inline-block';
+        } else {
+          categoryFilterBadge.style.display = 'none';
+        }
+        
+        if (currentTag !== 'all') {
+          tagFilterBadge.textContent = `Mot-clé: ${currentTag}`;
+          tagFilterBadge.style.display = 'inline-block';
+        } else {
+          tagFilterBadge.style.display = 'none';
+        }
+      } else {
+        activeFilters.classList.add('d-none');
+        pageTitle.textContent = 'Articles Récents';
+      }
+    }
+
+    // Clear all filters
+    function clearAllFilters() {
+      currentSearchTerm = '';
+      currentCategory = 'all';
+      currentTag = 'all';
+      currentPage = 1;
+      searchInput.value = '';
+      displayArticles();
+      setupCategories();
+      setupTags();
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+      // Search form
+      searchForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        currentSearchTerm = searchInput.value.trim();
+        currentPage = 1;
+        displayArticles();
+      });
+      
+      // Pagination
+      pagination.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (e.target.tagName === 'A') {
+          const page = parseInt(e.target.getAttribute('data-page'));
+          if (page && page !== currentPage) {
+            currentPage = page;
+            displayArticles();
+            
+            // Scroll to articles
+            document.getElementById('blogListing').scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+      
+      // Categories
+      categoriesList.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (e.target.tagName === 'A') {
+          const category = e.target.getAttribute('data-category');
+          currentCategory = category;
+          currentPage = 1;
+          displayArticles();
+          setupCategories();
+        }
+      });
+      
+      // Tags
+      tagsList.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (e.target.tagName === 'A') {
+          const tag = e.target.getAttribute('data-tag');
+          currentTag = tag;
+          currentPage = 1;
+          displayArticles();
+          setupTags();
+        }
+      });
+      
+      // Tag badges in articles
+      document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('tag-badge')) {
+          const tag = e.target.getAttribute('data-tag');
+          currentTag = tag;
+          currentPage = 1;
+          displayArticles();
+          setupTags();
+        }
+      });
+      
+      // Read more buttons
+      document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('read-more')) {
+          e.preventDefault();
+          const articleId = e.target.getAttribute('data-id');
+          displayFullArticle(articleId);
+        }
+      });
+      
+      // Back to blog button
+      backButton.addEventListener('click', function() {
+        blogListing.style.display = 'block';
+        articleFull.style.display = 'none';
+        backToBlog.style.display = 'none';
+      });
+      
+      // Newsletter form
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const email = this.querySelector('input[type="email"]').value;
+          alert(`Merci de vous être abonné à notre newsletter avec l'adresse : ${email}`);
+          this.reset();
+        });
+      }
+     
+      
+      // Clear filters button
+      clearFilters.addEventListener('click', clearAllFilters);
+    }
+
+    // Initialize the blog when DOM is loaded
+    document.addEventListener('DOMContentLoaded', initBlog);
+  </script>
+  
+</body>
+
+</html>

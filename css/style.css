@@ -1,0 +1,219 @@
+#achieve {
+    background: linear-gradient(135deg, #a8e6cf 0%, #6ec6ca 100%);
+    color: #000000;
+    border-radius: 0;
+    margin: 60px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+#achieve::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.3);
+    z-index: 1;
+}
+
+#achieve > .row {
+    position: relative;
+    z-index: 2;
+}
+
+.impact-header {
+    margin-bottom: 50px;
+}
+
+.impact-main-icon {
+    font-size: 4rem;
+    color: #2d3436;
+    margin-bottom: 20px;
+    animation: gentlePulse 3s infinite;
+}
+
+@keyframes gentlePulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+.highlight-text {
+    color: #2d3436;
+    font-weight: bold;
+}
+
+.impact-subtitle {
+    font-size: 1.3rem;
+    margin-top: 15px;
+    opacity: 0.8;
+    font-weight: 400;
+    color: #2d3436;
+}
+
+.impact-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 25px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+.impact-icon:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.impact-number {
+    font-size: 3.2rem;
+    font-weight: bold;
+    color: #2d3436;
+    margin: 20px 0;
+    font-family: 'Arial', sans-serif;
+}
+
+.impact-text {
+    color: #000000;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+
+
+/* Couleurs douces pour chaque icône */
+.col-sm-6.col-md-3:nth-child(1) .impact-icon {
+    color: #74b9ff;
+}
+
+.col-sm-6.col-md-3:nth-child(2) .impact-icon {
+    color: #6ec6ca;
+}
+
+.col-sm-6.col-md-3:nth-child(3) .impact-icon {
+    color: #00b894;
+}
+
+.col-sm-6.col-md-3:nth-child(4) .impact-icon {
+    color: #a29bfe;
+}
+
+/* Call to Action */
+.cta-impact {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    margin-top: 40px;
+}
+
+.cta-text {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    color: #2d3436;
+}
+
+.cta-text i {
+    margin-right: 10px;
+    color: #00b894;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-impact {
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    text-transform: none;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    font-size: 1rem;
+}
+
+.btn-primary.btn-impact {
+    background: linear-gradient(135deg, #00b894, #00a085);
+    color: white;
+    border: 2px solid #00b894;
+}
+
+.btn-primary.btn-impact:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 184, 148, 0.3);
+    background: linear-gradient(135deg, #00a085, #008b74);
+}
+
+.btn-outline-primary.btn-impact {
+    background: transparent;
+    color: #2d3436;
+    border: 2px solid #2d3436;
+}
+
+.btn-outline-primary.btn-impact:hover {
+    background: #2d3436;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Animation des nombres */
+@keyframes countUp {
+    from {
+        transform: translateY(15px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.impact-number {
+    animation: countUp 0.8s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .impact-main-icon {
+        font-size: 3rem;
+    }
+    
+    .impact-number {
+        font-size: 2.5rem;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .btn-impact {
+        width: 100%;
+        max-width: 280px;
+        padding: 15px 25px;
+    }
+    
+    .cta-impact {
+        padding: 30px 20px;
+    }
+    
+    .impact-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+}

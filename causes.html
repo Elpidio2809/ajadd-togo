@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AJADD - Association de la Jeunesse en Action pour le Développement Durable au Togo : éducation, santé, cohésion sociale, entrepreneuriat et actions citoyennes au service des communautés." />
+  
+  <!-- FONT AWESOME LOCAL -->
+  <link rel="stylesheet" href="fontawesome/css/all.min.css">
+  
+  <!-- BOOTSTRAP LOCAL -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  
+  <!-- AOS LOCAL -->
+  <link rel="stylesheet" href="css/aos.css">
+  
+  <!-- TES CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/footer.css">
+  
+  <title>Association de la Jeunesse en Action pour le Développement Durable AJADD</title>
+</head>
+  <!-- BOOTSTRAP JS LOCAL -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  
+  <!-- AOS JS LOCAL -->
+  <script src="js/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+
+  <!-- TON SCRIPT JS -->
+  <script src="js/script.js"></script>
+  <script src="js/newsletter.js"></script>
+<body>
+  <link rel="stylesheet" href="css/cause.css">
+    
+  <!-- navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom" id="nav_bar">
+    <div class="container-fluid px-md-5">
+      <a class="navbar-brand" href="#"><img src="images/Logo AJADD.PNG" alt="" height="75px" id="nav_img" /></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler"><i class="fa-solid fa-bars"></i></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end text-center pe-3" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item" id="nav_a1">
+            <a class="nav-link" href="ajad.html">Accueil</a>
+          </li>
+          <li class="nav-item" id="nav_a2">
+            <a class="nav-link" href="apropos.html">À propos</a>
+          </li>
+          <li class="nav-item" id="nav_a3">
+            <a class="nav-link active" href="causes.html">Causes</a>
+          </li>
+          <li class="nav-item" id="nav_a4">
+            <a class="nav-link" href="blog.html">Actualités</a>
+          </li>
+          <li class="nav-item" id="nav_a5">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item" id="nav_a5">
+            <a class="nav-link" href="Adhésion.html">Adhérer</a>
+          </li>
+          <li class="nav-item" id="nav_a6">
+            <a class="nav-link" href="donate.html">Faire un don</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="hero-section">
+    <div class="hero-bg-pattern"></div>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <div class="hero-content">
+            <h1 class="hero-title fade-in" data-delay="100">
+              Nos <span class="typing-text" id="typingText"></span><span class="typing-cursor">|</span>
+            </h1>
+            <p class="hero-subtitle fade-in" data-delay="200">Découvrez les causes pour lesquelles l'AJADD s'engage chaque jour pour l'épanouissement de la jeunesse togolaise et le développement durable de notre nation.</p>
+            <div class="hero-buttons fade-in" data-delay="300">
+              <a href="donate.html" class="btn btn-primary">Soutenir nos causes</a>
+              <a href="Adhésion.html" class="btn btn-outline-primary">Nous Rejoindre</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="filter-section">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h3 class="section-title">Filtrer par domaine</h3>
+        <p class="section-subtitle">Explorez nos différents domaines d'intervention</p>
+      </div>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">
+          <i class="fas fa-th"></i>
+          Tous
+        </button>
+        <button class="filter-btn" data-filter="education">
+          <i class="fas fa-graduation-cap"></i>
+          Éducation
+        </button>
+        <button class="filter-btn" data-filter="environnement">
+          <i class="fas fa-tree"></i>
+          Environnement
+        </button>
+        <button class="filter-btn" data-filter="sport">
+          <i class="fas fa-futbol"></i>
+          Sport
+        </button>
+        <button class="filter-btn" data-filter="droits">
+          <i class="fas fa-balance-scale"></i>
+          Droits
+        </button>
+        <button class="filter-btn" data-filter="entrepreneuriat">
+          <i class="fas fa-briefcase"></i>
+          Entrepreneuriat
+        </button>
+        <button class="filter-btn" data-filter="culture">
+          <i class="fas fa-music"></i>
+          Culture
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Causes Section -->
+  <section id="causes-section">
+    <div class="container">
+      <div id="causes-container"></div>
+    </div>
+  </section>
+   <!-- Projects Section -->
+  <section class="projects-section" id="projects-section">
+    <div class="container">
+      <button class="back-button" id="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Retour aux catégories
+      </button>
+      <h2 class="section-title text-center mb-5" id="projects-title">Projets</h2>
+      <div class="row" id="projects-container">
+        <!-- Les projets seront générés ici dynamiquement -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Section Impact -->
+  <section class="impact-section">
+    <div class="impact-bg"></div>
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-12 mb-5">
+          <h2 class="section-title text-white">Notre Impact</h2>
+          <p class="lead text-white">Des résultats concrets grâce à votre soutien et notre engagement</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3 col-6 mb-4">
+          <div class="impact-item floating">
+            <div class="impact-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="impact-number" id="impact1" data-count="15000">0</div>
+            <p>Jeunes sensibilisés</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mb-4">
+          <div class="impact-item floating" style="animation-delay: 0.5s;">
+            <div class="impact-icon">
+              <i class="fas fa-tree"></i>
+            </div>
+            <div class="impact-number" id="impact2" data-count="3000">0</div>
+            <p>Arbres plantés</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mb-4">
+          <div class="impact-item floating" style="animation-delay: 1s;">
+            <div class="impact-icon">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="impact-number" id="impact3" data-count="110">0</div>
+            <p>Projets accompagnés</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mb-4">
+          <div class="impact-item floating" style="animation-delay: 1.5s;">
+            <div class="impact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="impact-number" id="impact4" data-count="25">0</div>
+            <p>Communautés touchées</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Témoignages -->
+ 
+  <!-- Section CTA -->
+  <section class="cta-section parallax-bg">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 text-center">
+          <div class="cta-content">
+            <h2 class="cta-title">Rejoignez notre mission</h2>
+            <p class="cta-subtitle">Ensemble, nous pouvons créer un avenir meilleur pour la jeunesse togolaise. Votre soutien fait la différence.</p>
+            <div class="cta-buttons">
+              <a href="donate.html" class="btn btn-primary btn-lg">Faire un don</a>
+              <a href="Adhésion.html" class="btn btn-outline-primary btn-lg">Devenir Membre</a>
+              <a href="contact.html" class="btn btn-outline-primary btn-lg">Nous Contacter</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<link rel="stylesheet" href="css/footer.css">
+   
+<section class="container-fluid text-center text-md-start" id="footer">
+    <div class="row py-5">
+        <!-- Colonne Logo et Description -->
+        <div class="col-md-4 ps-md-5">
+            <div class="d-flex align-items-center ps-md-5 mb-3">
+                <div class="bg-white rounded-circle p-2 me-3">
+                    <img src="images/Logo AJADD.PNG" alt="Logo AJADD" class="img-fluid" style="width: 60px; height: auto;" />
+                </div>
+                <div>
+                    <span class="ajadd-title" style="font-size: 1.8rem; font-weight: bold;">
+                        <span style="color: #3498db;">A</span>
+                        <span style="color: #27ae60;">J</span>
+                        <span style="color: #f1c40f;">A</span>
+                        <span style="color: #e74c3c;">D</span>
+                        <span style="color: #8b4513;">D</span>
+                    </span>
+                </div>
+            </div>
+            <p class="pt-3 ps-md-5 pe-md-4 text-white" style="font-weight: bold;">
+                L'Association de la Jeunesse en Action pour le Développement Durable
+                œuvre pour l'épanouissement intégral des jeunes togolais à travers
+                des actions civiques, économiques et sociales.
+            </p>
+            
+            <div class="contact-info ps-md-5 mt-4">
+                <p class="text-white mb-2">
+                    <i class="fas fa-map-marker-alt me-2"></i> Siège: Lomé, Togo
+                </p>
+                <p class="text-white mb-2">
+                    <i class="fas fa-phone me-2"></i> +228 XX XX XX XX
+                </p>
+                <p class="text-white mb-2">
+                    <i class="fas fa-envelope me-2"></i> contact@ajadd.tg
+                </p>
+            </div>
+        </div>
+
+        <!-- Colonne Liens Rapides -->
+        <div class="col-md-2 mb-4">
+            <h5 class="fw-bold text-white">Fonctionnalités</h5>
+            <hr class="footer-divider">
+            <ul class="list-unstyled">
+                <li><a href="apropos.html" class="footer-link">A Propos</a></li>
+                <li><a href="fonctionnalités/temoignages.html" class="footer-link">Témoignages</a></li>
+                <li><a href="fonctionnalités/cdtions.html" class="footer-link">Conditions d'Utilisation</a></li>
+                <li><a href="fonctionnalités/cfinde.html" class="footer-link">Confidentialités</a></li>
+                <li><a href="contact.html" class="footer-link">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne Ressources -->
+        <div class="col-md-2 mb-4">
+            <h5 class="fw-bold text-white">Ressources</h5>
+            <hr class="footer-divider">
+            <ul class="list-unstyled">
+                <li><a href="#" class="footer-link">Documents Officiels</a></li>
+                <li><a href="#" class="footer-link">Guides et Politiques</a></li>
+                <li><a href="#" class="footer-link">Publications Annuelles</a></li>
+                <li><a href="#" class="footer-link">Initiatives Actuelles</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne Suivez-nous + Newsletter -->
+        <div class="col-md-4 mb-4 pe-md-5">
+            <h5 class="fw-bold text-white">Suivez-nous</h5>
+            <hr class="footer-divider">
+            <div class="mb-4 social-icons">
+                <a href="#" class="social" title="Facebook" style="background-color: #1877F2; /* Bleu Facebook */
+    color: white;
+"> 
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social" title="Twitter" style="background-color: #1DA1F2; /* Bleu Twitter */
+    color: white;">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social" title="Instagram" style=" background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); /* Dégradé Instagram */
+    color: white;">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social" title="YouTube" style=" background-color: #FF0000; /* Rouge YouTube */
+    color: white;">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="social" title="LinkedIn" style="background-color: #0077B5; /* Bleu LinkedIn */
+    color: white;">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+
+            <h5 class="fw-bold mt-4 text-white">Newsletter</h5>
+            <hr class="footer-divider">
+            <p class="text-white-50 mb-3">Abonnez-vous pour recevoir nos dernières actualités</p>
+         <form class="newsletter-form" id="newsletterForm">
+    <div class="input-group mb-2">
+        <input type="text" class="form-control" name="prenom" 
+               placeholder="Votre prénom" required>
+        <input type="email" class="form-control" name="email" 
+               placeholder="votre.email@exemple.com" required>
+        <button class="btn btn-warning" type="submit">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+</form>
+
+<script>
+document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const messageDiv = document.getElementById('newsletterMessage');
+    
+    messageDiv.style.display = 'block';
+    messageDiv.innerHTML = '<div class="alert alert-info">⏳ Envoi en cours...</div>';
+    
+    // UTILISER LE FICHIER PHPMailer
+    fetch('newsletter-phpmailer.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        messageDiv.innerHTML = `<div class="alert ${data.success ? 'alert-success' : 'alert-danger'}">${data.message}</div>`;
+        
+        if (data.success) {
+            this.reset();
+        }
+    })
+    .catch(error => {
+        messageDiv.innerHTML = '<div class="alert alert-danger">❌ Erreur de connexion</div>';
+    });
+});
+</script>
+    
+    <!-- Messages de statut -->
+    <div id="newsletterMessage" class="mt-2" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <!-- Copyright -->
+    <div class="row py-3 border-top border-secondary">
+        <div class="col-12 text-center">
+            <p class="text-white-50 mb-0">
+                © AJADD - Association de la Jeunesse en Action pour le Développement Durable. Tous droits réservés.
+            </p>
+        </div>
+    </div>
+</section>
+
+  
+
+  <!-- Modale pour les détails des causes -->
+  <div class="modal fade" id="causeModal" tabindex="-1" aria-labelledby="causeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="causeModalLabel">Détails de la cause</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="causeModalBody">
+          <!-- Contenu dynamique -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+          <a href="#" class="btn btn-primary" id="modalDonateBtn">Soutenir cette cause</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js" integrity="sha512-XtmMtDEcNz2j7ekrtHvOVR4iwwaD6o/FUJe6+Zq+HgcCsk3kj4uSQQR8weQ2QVj1o0Pk6PwYLohm206ZzNfubg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    // Initialisation d'AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+
+    // Initialisation de Slick Slider pour les témoignages
+    $(document).ready(function(){
+      $('.testimonial-slider').slick({
+        autoplay: true,
+        autoplaySpeed: 3000,
+        dots: true,
+        arrows: true,
+        infinite: true,
+        speed: 500,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        adaptiveHeight: true,
+        responsive: [
+          {
+            breakpoint: 768,
+            settings: {
+              arrows: false,
+              dots: true
+            }
+          }
+        ]
+      });
+    });
+
+    
+
+    // Animation de texte qui s'écrit lettre par lettre
+    function initTypingAnimation() {
+      const typingText = document.getElementById('typingText');
+      const texts = ["Causes", "Engagements", "Actions", "Projets"];
+      let textIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      let typingSpeed = 100;
+      let deletingSpeed = 50;
+      let pauseTime = 1500;
+
+      function type() {
+        const currentText = texts[textIndex];
+        
+        if (isDeleting) {
+          typingText.textContent = currentText.substring(0, charIndex - 1);
+          charIndex--;
+          typingSpeed = deletingSpeed;
+        } else {
+          typingText.textContent = currentText.substring(0, charIndex + 1);
+          charIndex++;
+          typingSpeed = 100;
+        }
+
+        if (!isDeleting && charIndex === currentText.length) {
+          isDeleting = true;
+          typingSpeed = pauseTime;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          textIndex = (textIndex + 1) % texts.length;
+        }
+
+        setTimeout(type, typingSpeed);
+      }
+
+      type();
+    }
+
+    // Animation des compteurs
+    function animateCounters() {
+      const counters = document.querySelectorAll('.impact-number');
+      
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-count'));
+        const increment = target / 200;
+        let current = 0;
+        
+        const updateCounter = () => {
+          if (current < target) {
+            current += increment;
+            counter.textContent = Math.ceil(current).toLocaleString();
+            setTimeout(updateCounter, 10);
+          } else {
+            counter.textContent = target.toLocaleString();
+          }
+        };
+        
+        updateCounter();
+      });
+    }
+
+    // Observer pour déclencher l'animation des compteurs quand ils sont visibles
+    function initCountersObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounters();
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      const impactSection = document.querySelector('.impact-section');
+      if (impactSection) {
+        observer.observe(impactSection);
+      }
+    }
+
+    // Animation d'apparition au défilement
+    function initScrollAnimations() {
+      const elements = document.querySelectorAll('.fade-in');
+      
+      function checkVisibility() {
+        elements.forEach(element => {
+          const elementTop = element.getBoundingClientRect().top;
+          const elementBottom = element.getBoundingClientRect().bottom;
+          const delay = element.getAttribute('data-delay') || 0;
+          
+          if (elementTop < window.innerHeight - 100 && elementBottom > 0) {
+            setTimeout(() => {
+              element.classList.add('visible');
+            }, delay);
+          }
+        });
+      }
+
+      window.addEventListener('scroll', checkVisibility);
+      window.addEventListener('load', checkVisibility);
+    }
+
+    // Navigation fluide
+    function initSmoothScrolling() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    }
+
+    // Initialisation de toutes les fonctionnalités
+    document.addEventListener('DOMContentLoaded', function() {
+      initTypingAnimation();
+      generateCauseCards();
+      initFiltering();
+      initCountersObserver();
+      initScrollAnimations();
+      initSmoothScrolling();
+    });
+  </script>
+  <script>
+    // Données des catégories principales
+    const causesData = [
+      {
+        id: 'education',
+        category: 'education',
+        title: 'Éducation & Formation',
+        icon: 'fas fa-graduation-cap',
+        description: 'Programmes éducatifs pour la jeunesse togolaise'
+      },
+      {
+        id: 'environnement',
+        category: 'environnement',
+        title: 'Environnement & Reboisement',
+        icon: 'fas fa-tree',
+        description: 'Protection de notre environnement et reboisement'
+      },
+      {
+        id: 'sport',
+        category: 'sport',
+        title: 'Sport & Loisirs',
+        icon: 'fas fa-futbol',
+        description: 'Activités sportives et récréatives pour les jeunes'
+      },
+      {
+        id: 'droits',
+        category: 'droits',
+        title: 'Droits & Devoirs',
+        icon: 'fas fa-balance-scale',
+        description: 'Sensibilisation aux droits et devoirs des jeunes'
+      },
+      {
+        id: 'entrepreneuriat',
+        category: 'entrepreneuriat',
+        title: 'Entrepreneuriat Jeune',
+        icon: 'fas fa-briefcase',
+        description: 'Accompagnement des jeunes entrepreneurs'
+      },
+      {
+        id: 'culture',
+        category: 'culture',
+        title: 'Culture & Patrimoine',
+        icon: 'fas fa-music',
+        description: 'Valorisation de la culture togolaise'
+      },
+      {
+        id: 'sante',
+        category: 'sante',
+        title: 'Santé & Bien-être',
+        icon: 'fas fa-heartbeat',
+        description: 'Programmes de santé pour la jeunesse'
+      },
+      {
+        id: 'agriculture',
+        category: 'agriculture',
+        title: 'Agriculture Durable',
+        icon: 'fas fa-seedling',
+        description: 'Promotion de lagriculture durable'
+      }
+    ];
+
+    // Données des projets par catégorie
+    const projectsData = {
+      education: [
+        {
+          id: 'edu-1',
+          title: 'Bibliothèque Mobile',
+          description: 'Une bibliothèque itinérante qui visite les villages reculés pour apporter des livres aux enfants.',
+          image: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=250&fit=crop',
+          beneficiaries: 1200,
+          duration: '12 mois',
+          status: 'En cours'
+        },
+        {
+          id: 'edu-2',
+          title: 'Formation en Informatique',
+          description: 'Cours dinitiation à linformatique pour les jeunes des zones rurales.',
+          image: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&h=250&fit=crop',
+          beneficiaries: 850,
+          duration: '6 mois',
+          status: 'Terminé'
+        },
+        {
+          id: 'edu-3',
+          title: 'Bourses Scolaires',
+          description: 'Programme de bourses pour les élèves méritants issus de familles défavorisées.',
+          image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&h=250&fit=crop',
+          beneficiaries: 150,
+          duration: 'Permanent',
+          status: 'En cours'
+        }
+      ],
+      environnement: [
+        {
+          id: 'env-1',
+          title: 'Campagne de Reboisement',
+          description: 'Plantation darbres dans les zones déboisées avec participation des jeunes.',
+          image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=250&fit=crop',
+          beneficiaries: 500,
+          duration: '3 mois',
+          status: 'En cours'
+        },
+        {
+          id: 'env-2',
+          title: 'Sensibilisation au Tri',
+          description: 'Campagne de sensibilisation au tri sélectif dans les écoles et communautés.',
+          image: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=400&h=250&fit=crop',
+          beneficiaries: 3000,
+          duration: '6 mois',
+          status: 'Terminé'
+        }
+      ],
+      sport: [
+        {
+          id: 'sport-1',
+          title: 'Tournoi de Football Jeunesse',
+          description: 'Organisation dun tournoi de football inter-écoles pour promouvoir le sport.',
+          image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=250&fit=crop',
+          beneficiaries: 400,
+          duration: '2 mois',
+          status: 'À venir'
+        },
+        {
+          id: 'sport-2',
+          title: 'Équipement Sportif',
+          description: 'Distribution déquipements sportifs aux écoles et centres de jeunesse.',
+          image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=250&fit=crop',
+          beneficiaries: 1200,
+          duration: '4 mois',
+          status: 'En cours'
+        }
+      ],
+      droits: [
+        {
+          id: 'droit-1',
+          title: 'Ateliers des Droits',
+          description: 'Sessions de formation sur les droits et devoirs des jeunes citoyens.',
+          image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=400&h=250&fit=crop',
+          beneficiaries: 800,
+          duration: '8 mois',
+          status: 'En cours'
+        }
+      ],
+      entrepreneuriat: [
+        {
+          id: 'ent-1',
+          title: 'Incubateur Jeunes',
+          description: 'Accompagnement des jeunes porteurs de projets entrepreneuriaux.',
+          image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=400&h=250&fit=crop',
+          beneficiaries: 50,
+          duration: '12 mois',
+          status: 'En cours'
+        },
+        {
+          id: 'ent-2',
+          title: 'Formation en Gestion',
+          description: 'Cours de gestion dentreprise pour les jeunes entrepreneurs.',
+          image: 'https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=400&h=250&fit=crop',
+          beneficiaries: 120,
+          duration: '3 mois',
+          status: 'Terminé'
+        }
+      ],
+      culture: [
+        {
+          id: 'cult-1',
+          title: 'Festival des Cultures',
+          description: 'Événement annuel célébrant la diversité culturelle du Togo.',
+          image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400&h=250&fit=crop',
+          beneficiaries: 5000,
+          duration: '2 jours',
+          status: 'À venir'
+        }
+      ],
+      sante: [
+        {
+          id: 'sante-1',
+          title: 'Campagne de Vaccination',
+          description: 'Sensibilisation et vaccination des jeunes contre diverses maladies.',
+          image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=250&fit=crop',
+          beneficiaries: 2000,
+          duration: '1 mois',
+          status: 'Terminé'
+        }
+      ],
+      agriculture: [
+        {
+          id: 'agri-1',
+          title: 'Formation en Agroécologie',
+          description: 'Formation des jeunes aux techniques dagriculture durable.',
+          image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&h=250&fit=crop',
+          beneficiaries: 300,
+          duration: '6 mois',
+          status: 'En cours'
+        }
+      ]
+    };
+
+    // Fonction pour générer les cartes de causes
+    function generateCauseCards(filter = 'all') {
+      const container = document.getElementById('causes-container');
+      container.innerHTML = '';
+      
+      const filteredCauses = filter === 'all' 
+        ? causesData 
+        : causesData.filter(cause => cause.category === filter);
+      
+      filteredCauses.forEach((cause, index) => {
+        const card = document.createElement('div');
+        card.className = 'cause-card-item fade-up';
+        card.setAttribute('data-category', cause.category);
+        
+        setTimeout(() => {
+          card.classList.add('visible');
+        }, index * 100);
+        
+        card.innerHTML = `
+          <div class="cause-card" onclick="showCategoryProjects('${cause.category}', '${cause.title}')">
+            <div class="cause-content">
+              <div class="cause-image">
+                <i class="${cause.icon}"></i>
+              </div>
+              <h4>${cause.title}</h4>
+            </div>
+            <div class="cause-actions">
+              <a href="donate.html?cause=${cause.id}" class="btn-cause">
+                <i class="fas fa-donate me-1"></i>Soutenir
+              </a>
+              <button class="btn-outline-cause" onclick="showCategoryProjects('${cause.category}', '${cause.title}')">
+                <i class="fas fa-info-circle me-1"></i>Détails
+              </button>
+            </div>
+          </div>
+        `;
+        
+        container.appendChild(card);
+      });
+
+      if (filteredCauses.length === 0) {
+        container.innerHTML = `
+          <div class="text-center w-100 py-5">
+            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+            <h4 class="text-muted">Aucune cause trouvée</h4>
+          </div>
+        `;
+      }
+    }
+
+    // Fonction pour afficher les projets d'une catégorie
+    function showCategoryProjects(category, title) {
+      // Masquer la section des catégories
+      document.getElementById('causes-section').style.display = 'none';
+      
+      // Afficher la section des projets
+      const projectsSection = document.getElementById('projects-section');
+      projectsSection.style.display = 'block';
+      
+      // Mettre à jour le titre
+      document.getElementById('projects-title').textContent = `Projets - ${title}`;
+      
+      // Générer les projets
+      const container = document.getElementById('projects-container');
+      container.innerHTML = '';
+      
+      const projects = projectsData[category] || [];
+      
+      if (projects.length === 0) {
+        container.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+            <h4 class="text-muted">Aucun projet disponible pour cette catégorie</h4>
+            <p>De nouveaux projets seront bientôt ajoutés.</p>
+          </div>
+        `;
+        return;
+      }
+      
+      projects.forEach((project, index) => {
+        const col = document.createElement('div');
+        col.className = 'col-md-6 col-lg-4';
+        
+        col.innerHTML = `
+          <div class="project-card fade-up">
+            <div class="project-image" style="background-image: url('${project.image}')"></div>
+            <div class="project-content">
+              <span class="project-category">${title}</span>
+              <h3 class="project-title">${project.title}</h3>
+              <p class="project-description">${project.description}</p>
+              <div class="project-stats">
+                <div class="project-stat">
+                  <div class="stat-number">${project.beneficiaries}</div>
+                  <div class="stat-label">Bénéficiaires</div>
+                </div>
+                <div class="project-stat">
+                  <div class="stat-number">${project.duration}</div>
+                  <div class="stat-label">Durée</div>
+                </div>
+                <div class="project-stat">
+                  <div class="stat-number">${project.status}</div>
+                  <div class="stat-label">Statut</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        container.appendChild(col);
+        
+        // Animation d'apparition
+        setTimeout(() => {
+          col.querySelector('.project-card').classList.add('visible');
+        }, index * 100);
+      });
+    }
+
+    // Fonction pour revenir aux catégories
+    function showCategories() {
+      document.getElementById('projects-section').style.display = 'none';
+      document.getElementById('causes-section').style.display = 'block';
+    }
+
+    function initFiltering() {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          
+          const filterValue = this.getAttribute('data-filter');
+          generateCauseCards(filterValue);
+        });
+      });
+    }
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', function() {
+      generateCauseCards();
+      initFiltering();
+      
+      // Événement pour le bouton retour
+      document.getElementById('back-button').addEventListener('click', showCategories);
+    });
+  </script>
+</body>
+</html>

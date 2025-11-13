@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord - AJADD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css" rel="stylesheet">
+    <link href="../styles/admin.css" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="../images/Logo AJADD.PNG" alt="AJADD" height="50">
+                <h5>Administration AJADD</h5>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="#dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+                <li><a href="#donations"><i class="fas fa-donate"></i> Dons</a></li>
+                <li><a href="#causes"><i class="fas fa-heart"></i> Causes</a></li>
+                <li><a href="#donors"><i class="fas fa-users"></i> Donateurs</a></li>
+                <li><a href="#reports"><i class="fas fa-chart-bar"></i> Rapports</a></li>
+                <li><a href="../ajad.html"><i class="fas fa-home"></i> Retour au site</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container-fluid">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="h3">Tableau de bord des dons</h1>
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary" id="exportBtn">
+                            <i class="fas fa-download"></i> Exporter
+                        </button>
+                        <button class="btn btn-primary" id="refreshBtn">
+                            <i class="fas fa-sync-alt"></i> Actualiser
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon total-donations">
+                                <i class="fas fa-donate"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalDonations">0</h3>
+                                <span>Dons totaux</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon total-amount">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalAmount">0 FCFA</h3>
+                                <span>Montant collecté</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-card total-donors">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalDonors">0</h3>
+                                <span>Donateurs uniques</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon monthly-goal">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="monthlyGoal">0%</h3>
+                                <span>Objectif mensuel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Donations -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Dons récents</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table" id="donationsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Donateur</th>
+                                        <th>Montant</th>
+                                        <th>Cause</th>
+                                        <th>Type</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="donationsTableBody">
+                                    <!-- Les dons seront chargés ici -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Dons par cause</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="causesChart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Évolution mensuelle</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="monthlyChart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal pour les détails du don -->
+    <div class="modal fade" id="donationDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails du don</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="donationDetailContent">
+                    <!-- Contenu chargé dynamiquement -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
+<style>
+/* styles/admin.css */
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-header h5 {
+    margin: 10px 0 0 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li a {
+    display: block;
+    padding: 12px 20px;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-nav li a:hover,
+.sidebar-nav li a.active {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-left-color: #27ae60;
+}
+
+.sidebar-nav li a i {
+    width: 20px;
+    margin-right: 10px;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 250px;
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.stat-icon.total-donations {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.stat-icon.total-amount {
+    background: linear-gradient(135deg, #27ae60, #219653);
+}
+
+.stat-icon.total-donors {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.stat-icon.monthly-goal {
+    background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
+.stat-info h3 {
+    margin: 0;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.stat-info span {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    background: white;
+    border-bottom: 1px solid #e9ecef;
+    padding: 15px 20px;
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: #2c3e50;
+    background: #f8f9fa;
+}
+
+.badge {
+    font-size: 0.75rem;
+}
+
+.toast-container {
+    z-index: 9999;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .admin-container {
+        flex-direction: column;
+    }
+}
+
+</style>
+<script>
+    // admin/admin.js
+class AdminDashboard {
+    constructor() {
+        this.donationSystem = null;
+        this.init();
+    }
+
+    init() {
+        this.loadDonationSystem();
+        this.setupEventListeners();
+        this.loadDashboardData();
+        this.initCharts();
+    }
+
+    loadDonationSystem() {
+        // Charger le système de dons depuis le localStorage
+        const donations = JSON.parse(localStorage.getItem('ajadd_donations')) || [];
+        this.donations = donations;
+    }
+
+    setupEventListeners() {
+        document.getElementById('refreshBtn').addEventListener('click', () => this.refreshData());
+        document.getElementById('exportBtn').addEventListener('click', () => this.exportData());
+    }
+
+    loadDashboardData() {
+        this.updateStatistics();
+        this.updateDonationsTable();
+    }
+
+    updateStatistics() {
+        const stats = this.calculateStatistics();
+        
+        document.getElementById('totalDonations').textContent = stats.totalDonations.toLocaleString();
+        document.getElementById('totalAmount').textContent = this.formatAmount(stats.totalAmount) + ' FCFA';
+        document.getElementById('totalDonors').textContent = stats.uniqueDonors.toLocaleString();
+        document.getElementById('monthlyGoal').textContent = stats.monthlyGoal + '%';
+    }
+
+    calculateStatistics() {
+        const completedDonations = this.donations.filter(d => d.status === 'completed');
+        const uniqueDonors = new Set(completedDonations.map(d => d.email)).size;
+        const totalAmount = completedDonations.reduce((sum, d) => sum + parseInt(d.amount), 0);
+        const monthlyGoal = Math.min(100, Math.round((totalAmount / 5000000) * 100)); // Objectif: 5,000,000 FCFA
+
+        return {
+            totalDonations: completedDonations.length,
+            totalAmount: totalAmount,
+            uniqueDonors: uniqueDonors,
+            monthlyGoal: monthlyGoal
+        };
+    }
+
+    updateDonationsTable() {
+        const tbody = document.getElementById('donationsTableBody');
+        const recentDonations = this.donations
+            .sort((a, b) => new Date(b.date) - new Date(a.date))
+            .slice(0, 10);
+
+        tbody.innerHTML = recentDonations.map(donation => `
+            <tr>
+                <td>${new Date(donation.date).toLocaleDateString('fr-FR')}</td>
+                <td>
+                    <strong>${donation.firstName} ${donation.lastName}</strong><br>
+                    <small class="text-muted">${donation.email}</small>
+                </td>
+                <td><span class="badge bg-success">${this.formatAmount(donation.amount)} FCFA</span></td>
+                <td>${this.getCauseName(donation.cause)}</td>
+                <td>
+                    <span class="badge ${donation.type === 'monthly' ? 'bg-info' : 'bg-primary'}">
+                        ${donation.type === 'monthly' ? 'Mensuel' : 'Unique'}
+                    </span>
+                </td>
+                <td>
+                    <span class="badge bg-${donation.status === 'completed' ? 'success' : 'warning'}">
+                        ${donation.status === 'completed' ? 'Complété' : 'En attente'}
+                    </span>
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary" onclick="adminDashboard.viewDonationDetail('${donation.id}')">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    viewDonationDetail(donationId) {
+        const donation = this.donations.find(d => d.id === donationId);
+        if (!donation) return;
+
+        const modalContent = document.getElementById('donationDetailContent');
+        modalContent.innerHTML = `
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Informations du donateur</h6>
+                    <p><strong>Nom:</strong> ${donation.firstName} ${donation.lastName}</p>
+                    <p><strong>Email:</strong> ${donation.email}</p>
+                    <p><strong>Téléphone:</strong> ${donation.phone || 'Non renseigné'}</p>
+                </div>
+                <div class="col-md-6">
+                    <h6>Détails du don</h6>
+                    <p><strong>Montant:</strong> ${this.formatAmount(donation.amount)} FCFA</p>
+                    <p><strong>Cause:</strong> ${this.getCauseName(donation.cause)}</p>
+                    <p><strong>Type:</strong> ${donation.type === 'monthly' ? 'Mensuel' : 'Unique'}</p>
+                    <p><strong>Méthode:</strong> ${this.getPaymentMethodName(donation.paymentMethod)}</p>
+                    <p><strong>Transaction:</strong> ${donation.transactionId}</p>
+                </div>
+            </div>
+            ${donation.message ? `
+            <div class="row mt-3">
+                <div class="col-12">
+                    <h6>Message du donateur</h6>
+                    <p class="alert alert-light">${donation.message}</p>
+                </div>
+            </div>
+            ` : ''}
+        `;
+
+        const modal = new bootstrap.Modal(document.getElementById('donationDetailModal'));
+        modal.show();
+    }
+
+    initCharts() {
+        this.initCausesChart();
+        this.initMonthlyChart();
+    }
+
+    initCausesChart() {
+        const ctx = document.getElementById('causesChart').getContext('2d');
+        const causesData = this.getCausesData();
+
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: causesData.labels,
+                datasets: [{
+                    data: causesData.amounts,
+                    backgroundColor: [
+                        '#27ae60', '#3498db', '#f1c40f', '#e74c3c', '#9b59b6', '#1abc9c'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+
+    initMonthlyChart() {
+        const ctx = document.getElementById('monthlyChart').getContext('2d');
+        const monthlyData = this.getMonthlyData();
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: monthlyData.labels,
+                datasets: [{
+                    label: 'Dons mensuels (FCFA)',
+                    data: monthlyData.amounts,
+                    borderColor: '#27ae60',
+                    backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+
+    getCausesData() {
+        const causes = {};
+        
+        this.donations.filter(d => d.status === 'completed').forEach(donation => {
+            if (!causes[donation.cause]) {
+                causes[donation.cause] = 0;
+            }
+            causes[donation.cause] += parseInt(donation.amount);
+        });
+
+        return {
+            labels: Object.keys(causes).map(cause => this.getCauseName(cause)),
+            amounts: Object.values(causes)
+        };
+    }
+
+    getMonthlyData() {
+        // Générer des données pour les 6 derniers mois
+        const months = [];
+        const amounts = [];
+        
+        for (let i = 5; i >= 0; i--) {
+            const date = new Date();
+            date.setMonth(date.getMonth() - i);
+            const monthKey = date.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+            
+            const monthAmount = this.donations
+                .filter(d => {
+                    const donationDate = new Date(d.date);
+                    return donationDate.getMonth() === date.getMonth() && 
+                           donationDate.getFullYear() === date.getFullYear() &&
+                           d.status === 'completed';
+                })
+                .reduce((sum, d) => sum + parseInt(d.amount), 0);
+            
+            months.push(monthKey);
+            amounts.push(monthAmount);
+        }
+
+        return { labels: months, amounts: amounts };
+    }
+
+    refreshData() {
+        this.loadDonationSystem();
+        this.loadDashboardData();
+        this.initCharts();
+        
+        // Afficher une notification
+        this.showNotification('Données actualisées avec succès', 'success');
+    }
+
+    exportData() {
+        const dataStr = JSON.stringify(this.donations, null, 2);
+        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+        
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(dataBlob);
+        link.download = `ajadd-dons-${new Date().toISOString().split('T')[0]}.json`;
+        link.click();
+    }
+
+    showNotification(message, type = 'info') {
+        // Créer une notification toast Bootstrap
+        const toast = document.createElement('div');
+        toast.className = `toast align-items-center text-white bg-${type === 'success' ? 'success' : 'info'} border-0`;
+        toast.innerHTML = `
+            <div class="d-flex">
+                <div class="toast-body">${message}</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        `;
+
+        const container = document.querySelector('.toast-container') || this.createToastContainer();
+        container.appendChild(toast);
+
+        const bsToast = new bootstrap.Toast(toast);
+        bsToast.show();
+    }
+
+    createToastContainer() {
+        const container = document.createElement('div');
+        container.className = 'toast-container position-fixed top-0 end-0 p-3';
+        document.body.appendChild(container);
+        return container;
+    }
+
+    formatAmount(amount) {
+        return parseInt(amount).toLocaleString('fr-FR');
+    }
+
+    getCauseName(causeId) {
+        const causes = {
+            'education': 'Éducation',
+            'environnement': 'Environnement',
+            'sport': 'Sport',
+            'droits': 'Droits',
+            'entrepreneuriat': 'Entrepreneuriat',
+            'culture': 'Culture',
+            'general': 'Général'
+        };
+        return causes[causeId] || 'Autre';
+    }
+
+    getPaymentMethodName(method) {
+        const methods = {
+            'mobile': 'Paiement Mobile',
+            'card': 'Carte Bancaire',
+            'transfer': 'Virement'
+        };
+        return methods[method] || 'Inconnu';
+    }
+}
+
+// Initialisation
+document.addEventListener('DOMContentLoaded', function() {
+    window.adminDashboard = new AdminDashboard();
+});
+</script>

@@ -1,0 +1,154 @@
+
+    .panel-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      margin-bottom: 30px;
+      background: white;
+      height: 100%;
+    }
+
+    .panel-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .panel-heading {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .panel-heading img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .panel-card:hover .panel-heading img {
+      transform: scale(1.1);
+    }
+
+    /* Couleurs par domaine selon les statuts AJADD */
+    .education-card .panel-figure {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+    }
+
+    /* Éducation - Bleu */
+    .civique-card .panel-figure {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+    }
+
+    /* Civique - Rouge */
+    .culture-card .panel-figure {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+    }
+
+    /* Culture/Écologie - Vert */
+    .sante-card .panel-figure {
+      background: linear-gradient(135deg, #9b59b6, #8e44ad);
+    }
+
+    /* Santé - Violet */
+    .agriculture-card .panel-figure {
+      background: linear-gradient(135deg, #f39c12, #e67e22);
+    }
+
+    /* Agriculture - Orange */
+    .droits-card .panel-figure {
+      background: linear-gradient(135deg, #16a085, #1abc9c);
+    }
+
+    /* Droits - Turquoise */
+
+    .panel-figure {
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    .panel-body {
+      padding: 25px 20px;
+    }
+
+    .panel-header {
+      color: #2c3e50;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .panel-thumbnails {
+      background: #f8f9fa;
+      padding: 25px 20px;
+      border-top: 1px solid #e9ecef;
+    }
+
+    .btn-lire-plus {
+      color: #3498db;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 15px;
+      display: inline-block;
+      transition: color 0.3s ease;
+      padding: 8px 20px;
+      border: 2px solid #3498db;
+      border-radius: 25px;
+      background: white;
+    }
+
+    .btn-lire-plus:hover {
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Styles pour les projets récents */
+    .projet-card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .projet-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .projet-card .card-header {
+      border: none;
+      padding: 15px;
+      font-weight: 600;
+    }
+
+    /* Couleurs cohérentes avec les domaines */
+    .civique-bg {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+    }
+
+    .sante-bg {
+      background: linear-gradient(135deg, #9b59b6, #8e44ad);
+    }
+
+    .agriculture-bg {
+      background: linear-gradient(135deg, #f39c12, #e67e22);
+    }
+
+    .projet-card .card-img-top {
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .projet-card .card-body {
+      padding: 20px;
+    }
+
+    .lead strong {
+      color: #e74c3c;
+      font-weight: 700;
+    }
+

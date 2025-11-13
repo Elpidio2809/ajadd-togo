@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AJADD - Association de la Jeunesse en Action pour le Développement Durable au Togo : éducation, santé, cohésion sociale, entrepreneuriat et actions citoyennes au service des communautés." />
+  
+  <!-- FONT AWESOME LOCAL -->
+  <link rel="stylesheet" href="fontawesome/css/all.min.css">
+  
+  <!-- BOOTSTRAP LOCAL -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  
+  <!-- AOS LOCAL -->
+  <link rel="stylesheet" href="css/aos.css">
+  
+  <!-- TES CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/footer.css">
+  
+  <title>Association de la Jeunesse en Action pour le Développement Durable AJADD</title>
+</head>
+  <!-- BOOTSTRAP JS LOCAL -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  
+  <!-- AOS JS LOCAL -->
+  <script src="js/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+
+  <!-- TON SCRIPT JS -->
+  <script src="js/script.js"></script>
+  <script src="js/newsletter.js"></script>
+  <script>
+    // Gestion du formulaire d'adhésion
+document.getElementById('membershipForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    // Effet de chargement
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Traitement en cours...';
+    submitBtn.disabled = true;
+    
+    // Récupération des données
+    const formData = new FormData(this);
+    formData.append('timestamp', Math.floor(Date.now() / 1000));
+    formData.append('honeypot', '');
+    
+    // Envoi au serveur
+    fetch('process-membership.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Candidature envoyée !';
+            submitBtn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+            
+            setTimeout(() => {
+                alert('🎉 ' + data.message);
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                submitBtn.style.background = '';
+            }, 1000);
+        } else {
+            throw new Error(data.message);
+        }
+    })
+    .catch(error => {
+        alert('❌ Erreur: ' + error.message);
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    });
+});
+  </script>
+
+<body>
+  <link rel="stylesheet" href="css/cause.css">
+    
+  <!-- navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom" id="nav_bar">
+    <div class="container-fluid px-md-5">
+      <a class="navbar-brand" href="#"><img src="images/Logo AJADD.PNG" alt="" height="75px" id="nav_img" /></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler"><i class="fa-solid fa-bars"></i></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end text-center pe-3" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item" id="nav_a1">
+            <a class="nav-link" href="ajad.html">Accueil</a>
+          </li>
+          <li class="nav-item" id="nav_a2">
+            <a class="nav-link" href="apropos.html">À propos</a>
+          </li>
+          <li class="nav-item" id="nav_a3">
+            <a class="nav-link " href="causes.html">Causes</a>
+          </li>
+          <li class="nav-item" id="nav_a4">
+            <a class="nav-link" href="blog.html">Actualités</a>
+          </li>
+          <li class="nav-item" id="nav_a5">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item" id="nav_a5">
+            <a class="nav-link active" href="Adhésion.html">Adhérer</a>
+          </li>
+          <li class="nav-item" id="nav_a6">
+            <a class="nav-link" href="donate.html">Faire un don</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Hero Section -->
+  <section class="membership-hero">
+    <div class="floating-shapes">
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="display-3 fw-bold mb-4" data-aos="fade-down">Rejoignez l'AJADD</h1>
+        <p class="lead mb-4 fs-4" data-aos="fade-down" data-aos-delay="200">Devenez acteur du développement durable au Togo</p>
+        <div class="hero-buttons" data-aos="fade-up" data-aos-delay="400">
+          <a href="#membership-types" class="btn btn-light btn-lg me-3 px-4 py-2">
+            <i class="fas fa-users me-2"></i>Types d'Adhésion
+          </a>
+          <a href="#membership-form" class="btn btn-outline-light btn-lg px-4 py-2">
+            <i class="fas fa-edit me-2"></i>Formulaire d'Adhésion
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Types d'Adhésion -->
+  <section class="membership-section" id="membership-types">
+    <div class="container">
+      <div class="row text-center mb-5">
+        <div class="col-12">
+          <h2 class="section-title display-5 fw-bold" data-aos="fade-up">Types d'Adhésion</h2>
+          <p class="lead fs-5" data-aos="fade-up" data-aos-delay="200">Choisissez la catégorie qui correspond à votre profil</p>
+        </div>
+      </div>
+      
+      <div class="row g-4">
+        <!-- Membre Actif -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="membership-card">
+            <div class="membership-badge">Populaire</div>
+            <div class="membership-icon">
+              <i class="fas fa-user-check"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Membre Actif</h3>
+            <p class="text-muted mb-4">Pour les personnes physiques engagées</p>
+            
+            <ul class="membership-features">
+              <li><i class="fas fa-check"></i> Droit de vote aux assemblées</li>
+              <li><i class="fas fa-check"></i> Éligible au Bureau Exécutif</li>
+              <li><i class="fas fa-check"></i> Participation aux activités</li>
+              <li><i class="fas fa-check"></i> Accès aux formations</li>
+              <li><i class="fas fa-check"></i> Cotisation annuelle requise</li>
+            </ul>
+            
+            <button class="btn-membership" onclick="selectMembership('actif')">
+              Choisir cette adhésion
+            </button>
+          </div>
+        </div>
+        
+        <!-- Membre Bienfaiteur -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="membership-card">
+            <div class="membership-badge">Soutien</div>
+            <div class="membership-icon">
+              <i class="fas fa-hand-holding-heart"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Membre Bienfaiteur</h3>
+            <p class="text-muted mb-4">Pour les soutiens financiers et matériels</p>
+            
+            <ul class="membership-features">
+              <li><i class="fas fa-check"></i> Soutien financier/matériel</li>
+              <li><i class="fas fa-check"></i> Reconnaissance publique</li>
+              <li><i class="fas fa-check"></i> Invitation aux événements</li>
+              <li><i class="fas fa-check"></i> Rapport d'impact annuel</li>
+              <li><i class="fas fa-check"></i> Pas de cotisation fixe</li>
+            </ul>
+            
+            <button class="btn-membership" onclick="selectMembership('bienfaiteur')">
+              Choisir cette adhésion
+            </button>
+          </div>
+        </div>
+        
+        <!-- Membre d'Honneur -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="membership-card">
+            <div class="membership-badge">Honorifique</div>
+            <div class="membership-icon">
+              <i class="fas fa-award"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Membre d'Honneur</h3>
+            <p class="text-muted mb-4">Sur proposition du Bureau Exécutif</p>
+            
+            <ul class="membership-features">
+              <li><i class="fas fa-check"></i> Décerné par l'Assemblée Générale</li>
+              <li><i class="fas fa-check"></i> Autorité morale reconnue</li>
+              <li><i class="fas fa-check"></i> Compétences particulières</li>
+              <li><i class="fas fa-check"></i> Services éminents rendus</li>
+              <li><i class="fas fa-check"></i> Titre décoratif officiel</li>
+            </ul>
+            
+            <div class="text-center mt-4">
+              <p class="small text-muted mb-3">
+                <i class="fas fa-info-circle me-1"></i>
+                Sur proposition du Bureau Exécutif
+              </p>
+              <button class="btn-membership" onclick="showHonorInfo()">
+                Plus d'informations
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Avantages -->
+  <section class="membership-section" style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); padding-top: 0;">
+    <div class="container">
+      <div class="row text-center mb-5">
+        <div class="col-12">
+          <h2 class="section-title display-5 fw-bold" data-aos="fade-up">Avantages de l'Adhésion</h2>
+          <p class="lead fs-5" data-aos="fade-up" data-aos-delay="200">Ce que vous gagnez en rejoignant l'AJADD</p>
+        </div>
+      </div>
+      
+      <div class="benefits-grid">
+        <div class="benefit-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="benefit-icon">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h4 class="fw-bold">Formation Continue</h4>
+          <p class="text-muted">Accès à des programmes de renforcement de capacités et d'éducation civique</p>
+        </div>
+        
+        <div class="benefit-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="benefit-icon">
+            <i class="fas fa-hands-helping"></i>
+          </div>
+          <h4 class="fw-bold">Réseau Social</h4>
+          <p class="text-muted">Intégration dans un réseau de jeunes leaders et acteurs du développement</p>
+        </div>
+        
+        <div class="benefit-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="benefit-icon">
+            <i class="fas fa-briefcase"></i>
+          </div>
+          <h4 class="fw-bold">Opportunités</h4>
+          <p class="text-muted">Participation à des projets concrets et opportunités de leadership</p>
+        </div>
+        
+        <div class="benefit-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="benefit-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h4 class="fw-bold">Développement Personnel</h4>
+          <p class="text-muted">Amélioration de vos compétences en gestion de projet et leadership</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Formulaire d'Adhésion -->
+  <section class="membership-section" style="padding-top: 0;" id="membership-form">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="membership-form-container" data-aos="zoom-in">
+            <h3 class="text-center mb-4 display-6 fw-bold">📝 Formulaire d'Adhésion</h3>
+            <p class="text-center text-muted mb-5 fs-5">Remplissez ce formulaire pour devenir membre de l'AJADD</p>
+            
+            <form id="membershipForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="firstName" class="form-label">
+                      <i class="fas fa-user"></i>Prénom *
+                    </label>
+                    <input type="text" class="form-control" id="firstName" name="firstName" required placeholder="Votre prénom">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="lastName" class="form-label">
+                      <i class="fas fa-user"></i>Nom *
+                    </label>
+                    <input type="text" class="form-control" id="lastName" name="lastName" required placeholder="Votre nom">
+                  </div>
+                </div>
+              </div>
+              <!-- Champs de sécurité cachés -->
+    <input type="hidden" name="timestamp" id="formTimestamp" value="">
+    
+    <!-- Champ honeypot - doit rester vide -->
+    <div style="display: none;">
+        <input type="text" name="honeypot" id="honeypot" tabindex="-1" autocomplete="off">
+    </div>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="email" class="form-label">
+                      <i class="fas fa-envelope"></i>Email *
+                    </label>
+                    <input type="email" class="form-control" id="email" name="email" required placeholder="votre@email.com">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="phone" class="form-label">
+                      <i class="fas fa-phone"></i>Téléphone *
+                    </label>
+                    <input type="tel" class="form-control" id="phone" name="phone" required placeholder="+228 XX XX XX XX">
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="birthDate" class="form-label">
+                      <i class="fas fa-calendar"></i>Date de Naissance *
+                    </label>
+                    <input type="date" class="form-control" id="birthDate" name="birthDate" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="profession" class="form-label">
+                      <i class="fas fa-briefcase"></i>Profession *
+                    </label>
+                    <input type="text" class="form-control" id="profession" name="profession" required placeholder="Votre profession">
+                  </div>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="address" class="form-label">
+                  <i class="fas fa-map-marker-alt"></i>Adresse Complète *
+                </label>
+                <textarea class="form-control" id="address" name="address" rows="3" placeholder="Votre adresse complète (rue, ville, région)" required></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label for="membershipType" class="form-label">
+                  <i class="fas fa-users"></i>Type d'Adhésion *
+                </label>
+                <select class="form-control" id="membershipType" name="membershipType" required>
+                  <option value="">Choisissez le type d'adhésion</option>
+                  <option value="actif">Membre Actif</option>
+                  <option value="bienfaiteur">Membre Bienfaiteur</option>
+                  <option value="honneur_info">Demande d'information - Membre d'Honneur</option>
+                </select>
+              </div>
+              
+              <div class="form-group" id="contributionField" style="display: none;">
+                <label for="contribution" class="form-label">
+                  <i class="fas fa-hand-holding-usd"></i>Contribution Prévisionnelle
+                </label>
+                <input type="text" class="form-control" id="contribution" name="contribution" placeholder="Montant ou nature de votre contribution">
+                <small class="form-text text-muted">Pour les membres bienfaiteurs uniquement</small>
+              </div>
+              
+              <div class="form-group">
+                <label for="motivation" class="form-label">
+                  <i class="fas fa-edit"></i>Lettre de Motivation *
+                </label>
+                <textarea class="form-control" id="motivation" name="motivation" rows="6" placeholder="Pourquoi souhaitez-vous rejoindre l'AJADD ? Quelles sont vos motivations et comment pensez-vous contribuer à notre mission ?" required></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label for="skills" class="form-label">
+                  <i class="fas fa-tools"></i>Compétences et Talents
+                </label>
+                <textarea class="form-control" id="skills" name="skills" rows="3" placeholder="Vos compétences, talents ou domaines d'expertise qui pourraient bénéficier à l'association"></textarea>
+              </div>
+              
+              <div class="form-group form-check">
+                <input type="checkbox" class="form-check-input" id="statuts" name="statuts" required>
+                <label class="form-check-label" for="statuts">
+                  ✅ J'ai lu et j'accepte les statuts et le règlement intérieur de l'AJADD
+                </label>
+              </div>
+              
+              <div class="form-group form-check">
+                <input type="checkbox" class="form-check-input" id="newsletter" name="newsletter">
+                <label class="form-check-label" for="newsletter">
+                  📬 Je souhaite recevoir la newsletter et les informations de l'AJADD
+                </label>
+              </div>
+              
+              <div class="text-center mt-4">
+                <button type="submit" class="btn-membership btn-lg">
+                  <i class="fas fa-paper-plane me-2"></i>Soumettre ma Candidature
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <link rel="stylesheet" href="css/footer.css">
+   
+<section class="container-fluid text-center text-md-start" id="footer">
+    <div class="row py-5">
+        <!-- Colonne Logo et Description -->
+        <div class="col-md-4 ps-md-5">
+            <div class="d-flex align-items-center ps-md-5 mb-3">
+                <div class="bg-white rounded-circle p-2 me-3">
+                    <img src="images/Logo AJADD.PNG" alt="Logo AJADD" class="img-fluid" style="width: 60px; height: auto;" />
+                </div>
+                <div>
+                    <span class="ajadd-title" style="font-size: 1.8rem; font-weight: bold;">
+                        <span style="color: #3498db;">A</span>
+                        <span style="color: #27ae60;">J</span>
+                        <span style="color: #f1c40f;">A</span>
+                        <span style="color: #e74c3c;">D</span>
+                        <span style="color: #8b4513;">D</span>
+                    </span>
+                </div>
+            </div>
+            <p class="pt-3 ps-md-5 pe-md-4 text-white" style="font-weight: bold;">
+                L'Association de la Jeunesse en Action pour le Développement Durable
+                œuvre pour l'épanouissement intégral des jeunes togolais à travers
+                des actions civiques, économiques et sociales.
+            </p>
+            
+            <div class="contact-info ps-md-5 mt-4">
+                <p class="text-white mb-2">
+                    <i class="fas fa-map-marker-alt me-2"></i> Siège: Lomé, Togo
+                </p>
+                <p class="text-white mb-2">
+                    <i class="fas fa-phone me-2"></i> +228 XX XX XX XX
+                </p>
+                <p class="text-white mb-2">
+                    <i class="fas fa-envelope me-2"></i> contact@ajadd.tg
+                </p>
+            </div>
+        </div>
+
+        <!-- Colonne Liens Rapides -->
+        <div class="col-md-2 mb-4">
+            <h5 class="fw-bold text-white">Fonctionnalités</h5>
+            <hr class="footer-divider">
+            <ul class="list-unstyled">
+                <li><a href="apropos.html" class="footer-link">A Propos</a></li>
+                <li><a href="fonctionnalités/temoignages.html" class="footer-link">Témoignages</a></li>
+                <li><a href="fonctionnalités/cdtions.html" class="footer-link">Conditions d'Utilisation</a></li>
+                <li><a href="fonctionnalités/cfinde.html" class="footer-link">Confidentialités</a></li>
+                <li><a href="contact.html" class="footer-link">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne Ressources -->
+        <div class="col-md-2 mb-4">
+            <h5 class="fw-bold text-white">Ressources</h5>
+            <hr class="footer-divider">
+            <ul class="list-unstyled">
+                <li><a href="#" class="footer-link">Documents Officiels</a></li>
+                <li><a href="#" class="footer-link">Guides et Politiques</a></li>
+                <li><a href="#" class="footer-link">Publications Annuelles</a></li>
+                <li><a href="#" class="footer-link">Initiatives Actuelles</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne Suivez-nous + Newsletter -->
+        <div class="col-md-4 mb-4 pe-md-5">
+            <h5 class="fw-bold text-white">Suivez-nous</h5>
+            <hr class="footer-divider">
+            <div class="mb-4 social-icons">
+                <a href="#" class="social" title="Facebook" style="background-color: #1877F2; /* Bleu Facebook */
+    color: white;
+"> 
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social" title="Twitter" style="background-color: #1DA1F2; /* Bleu Twitter */
+    color: white;">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social" title="Instagram" style=" background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); /* Dégradé Instagram */
+    color: white;">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social" title="YouTube" style=" background-color: #FF0000; /* Rouge YouTube */
+    color: white;">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="social" title="LinkedIn" style="background-color: #0077B5; /* Bleu LinkedIn */
+    color: white;">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+
+            <h5 class="fw-bold mt-4 text-white">Newsletter</h5>
+            <hr class="footer-divider">
+            <p class="text-white-50 mb-3">Abonnez-vous pour recevoir nos dernières actualités</p>
+        <form class="newsletter-form" id="newsletterForm">
+    <div class="input-group mb-2">
+        <input type="text" class="form-control" name="prenom" 
+               placeholder="Votre prénom" required>
+        <input type="email" class="form-control" name="email" 
+               placeholder="votre.email@exemple.com" required>
+        <button class="btn btn-warning" type="submit">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+</form>
+
+<script>
+document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const messageDiv = document.getElementById('newsletterMessage');
+    
+    messageDiv.style.display = 'block';
+    messageDiv.innerHTML = '<div class="alert alert-info">⏳ Envoi en cours...</div>';
+    
+    // UTILISER LE FICHIER PHPMailer
+    fetch('newsletter-phpmailer.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        messageDiv.innerHTML = `<div class="alert ${data.success ? 'alert-success' : 'alert-danger'}">${data.message}</div>`;
+        
+        if (data.success) {
+            this.reset();
+        }
+    })
+    .catch(error => {
+        messageDiv.innerHTML = '<div class="alert alert-danger">❌ Erreur de connexion</div>';
+    });
+});
+</script>
+
+<script>
+document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const messageDiv = document.getElementById('newsletterMessage');
+    
+    messageDiv.style.display = 'block';
+    messageDiv.innerHTML = '<div class="alert alert-info">⏳ Envoi en cours...</div>';
+    
+    // UTILISER LE FICHIER PHPMailer
+    fetch('newsletter-phpmailer.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        messageDiv.innerHTML = `<div class="alert ${data.success ? 'alert-success' : 'alert-danger'}">${data.message}</div>`;
+        
+        if (data.success) {
+            this.reset();
+        }
+    })
+    .catch(error => {
+        messageDiv.innerHTML = '<div class="alert alert-danger">❌ Erreur de connexion</div>';
+    });
+});
+</script>
+    
+    <!-- Messages de statut -->
+    <div id="newsletterMessage" class="mt-2" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <!-- Copyright -->
+    <div class="row py-3 border-top border-secondary">
+        <div class="col-12 text-center">
+            <p class="text-white-50 mb-0">
+                © AJADD - Association de la Jeunesse en Action pour le Développement Durable. Tous droits réservés.
+            </p>
+        </div>
+    </div>
+</section>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialisation d'AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+
+    // Gestion du formulaire d'adhésion
+    document.getElementById('membershipForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      
+      // Effet de chargement
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Traitement en cours...';
+      submitBtn.disabled = true;
+      
+    
+        
+        // Message de confirmation avec effet
+        submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Candidature envoyée !';
+        submitBtn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+        
+        setTimeout(() => {
+          alert('🎉 Merci pour votre candidature ! Nous étudierons votre demande et vous recontacterons rapidement.');
+          
+          // Réinitialisation
+          this.reset();
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+          submitBtn.style.background = '';
+        }, 1000);
+        
+      }, 2000);
+
+    // Fonction pour sélectionner le type d'adhésion
+    function selectMembership(type) {
+      document.getElementById('membershipType').value = type;
+      document.getElementById('membership-form').scrollIntoView({
+        behavior: 'smooth'
+      });
+      
+      // Afficher le champ contribution pour les bienfaiteurs
+      if (type === 'bienfaiteur') {
+        document.getElementById('contributionField').style.display = 'block';
+      } else {
+        document.getElementById('contributionField').style.display = 'none';
+      }
+    }
+
+    // Afficher/masquer le champ contribution selon le type d'adhésion
+    document.getElementById('membershipType').addEventListener('change', function() {
+      if (this.value === 'bienfaiteur') {
+        document.getElementById('contributionField').style.display = 'block';
+      } else {
+        document.getElementById('contributionField').style.display = 'none';
+      }
+    });
+
+    // Fonction pour les informations membre d'honneur
+    function showHonorInfo() {
+      const honorInfo = `🎖️ MEMBRE D'HONNEUR AJADD
+
+CONFORMÉMENT À NOS STATUTS :
+
+La qualité de Membre d'Honneur est décernée par l'Assemblée Générale sur proposition du Bureau Exécutif et du Conseil d'Administration.
+
+📋 CRITÈRES D'ATTRIBUTION :
+
+• Autorité morale reconnue dans la communauté
+• Compétences particulières dans nos domaines d'intervention
+• Services éminents rendus à l'association AJADD
+• Contribution exceptionnelle au développement durable au Togo
+
+🔄 PROCESSUS :
+
+1. Proposition par le Bureau Exécutif
+2. Étude par le Conseil d'Administration  
+3. Approbation par l'Assemblée Générale
+4. Décernement officiel du titre honorifique
+
+📞 POUR PLUS D'INFORMATIONS :
+
+Contactez directement le Bureau Exécutif pour discuter des modalités.
+
+Email : bureau@ajadd.tg
+Téléphone : +228 XX XX XX XX`;
+      alert(honorInfo);
+    }
+
+    // Navigation fluide
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
